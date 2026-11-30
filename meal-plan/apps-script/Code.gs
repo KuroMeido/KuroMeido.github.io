@@ -6,9 +6,9 @@
  *    "Người có quyền truy cập: Bất kỳ ai". Sao chép URL /exec dán vào trang web.
  */
 
-const SHEETS = { menu: 'Menu', shopping: 'Shopping', prices: 'Prices', settings: 'Settings' };
-const ID_COL = { menu: 'ID', shopping: 'ID', prices: 'ID', settings: 'Khoá' };
-const READONLY = { shopping: ['ID', 'Thành tiền dự tính'], menu: ['ID'], prices: ['ID'], settings: ['Khoá'] };
+const SHEETS = { menu: 'Menu', shopping: 'Shopping', prices: 'Prices', settings: 'Settings', prep: 'Prep', usage: 'Usage' };
+const ID_COL = { menu: 'ID', shopping: 'ID', prices: 'ID', settings: 'Khoá', prep: 'ID', usage: 'ID' };
+const READONLY = { shopping: ['ID', 'Thành tiền dự tính'], menu: ['ID'], prices: ['ID'], settings: ['Khoá'], prep: ['ID'], usage: ['ID'] };
 const STATUS = ['Chưa nấu', 'Đã nấu', 'Đã ăn', 'Bỏ qua'];
 
 const SEED = {
@@ -953,6 +953,1612 @@ const SEED = {
    "Giá trị": "MM Mega Market An Phú",
    "Mô tả": "Nơi mua chính"
   }
+ ],
+ "prep": [
+  {
+   "ID": "W1-S01",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 1,
+   "Việc": "Vo gạo, nấu nồi cơm 4 phần (để riêng 1 phần nguội cho cơm chiên T4)",
+   "Phút": 5,
+   "Món liên quan": "T2–T6",
+   "Xong": false
+  },
+  {
+   "ID": "W1-S02",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 2,
+   "Việc": "Cắt 600g ức gà thành 5 phần ~120g; luộc 3 phần (T2–T4), ướp sẵn 2 phần (T5, T6)",
+   "Phút": 20,
+   "Món liên quan": "Tất cả",
+   "Xong": false
+  },
+  {
+   "ID": "W1-S03",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 3,
+   "Việc": "Rửa, cắt rau củ: hành tây, cà rốt, bí đỏ, nấm đùi gà, nấm kim châm",
+   "Phút": 20,
+   "Món liên quan": "Tất cả",
+   "Xong": false
+  },
+  {
+   "ID": "W1-S04",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 4,
+   "Việc": "Luộc tái bông cải và cải thìa, để thật ráo, chia hộp nhỏ",
+   "Phút": 10,
+   "Món liên quan": "T3, T4, T5",
+   "Xong": false
+  },
+  {
+   "ID": "W1-S05",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 5,
+   "Việc": "Nấu cà ri gà nấm nấu sữa; chia 1 phần cho T2, 1 phần cho doria T6",
+   "Phút": 25,
+   "Món liên quan": "T2, T6",
+   "Xong": false
+  },
+  {
+   "ID": "W1-S06",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 6,
+   "Việc": "Gà sốt kem nấm + luộc nui hơi sống + chiên trứng cuộn rau củ",
+   "Phút": 20,
+   "Món liên quan": "T3",
+   "Xong": false
+  },
+  {
+   "ID": "W1-S07",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 7,
+   "Việc": "Chiên cơm gà, trứng, nấm kim châm",
+   "Phút": 10,
+   "Món liên quan": "T4",
+   "Xong": false
+  },
+  {
+   "ID": "W1-S08",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 8,
+   "Việc": "Xào gà với nấm đùi gà, hành tây, dầu hào",
+   "Phút": 10,
+   "Món liên quan": "T5",
+   "Xong": false
+  },
+  {
+   "ID": "W1-S09",
+   "Tuần": 1,
+   "Ngày sơ chế": "2026-12-06",
+   "Bước": 9,
+   "Việc": "Để nguội hẳn → chia hộp, dán nhãn ngày. T2–T4 ngăn mát, T5–T6 ngăn đá",
+   "Phút": 10,
+   "Món liên quan": "T2–T6",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S01",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 1,
+   "Việc": "Nấu nồi cơm 4 phần",
+   "Phút": 5,
+   "Món liên quan": "T2, T3, T5, T6",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S02",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 2,
+   "Việc": "Cắt ức gà 5 phần; luộc rồi xé 1 phần cho frittata T3",
+   "Phút": 20,
+   "Món liên quan": "Tất cả",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S03",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 3,
+   "Việc": "Rửa, cắt nấm hương, nấm đùi gà, kim châm, bí đỏ, cà chua, cà rốt",
+   "Phút": 20,
+   "Món liên quan": "Tất cả",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S04",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 4,
+   "Việc": "Luộc tái bông cải và cải thìa",
+   "Phút": 10,
+   "Món liên quan": "T2, T4, T6",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S05",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 5,
+   "Việc": "Kho gà gừng với nấm hương, dầu hào",
+   "Phút": 20,
+   "Món liên quan": "T2",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S06",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 6,
+   "Việc": "Đánh 3 trứng + sữa + phô mai + rau củ nấm + gà xé → chiên chảo nắp đậy (frittata)",
+   "Phút": 15,
+   "Món liên quan": "T3",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S07",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 7,
+   "Việc": "Luộc nui hơi sống, xào nui với gà, nấm, rau củ",
+   "Phút": 15,
+   "Món liên quan": "T4",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S08",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 8,
+   "Việc": "Nấu cà ri gà bí đỏ (cấp đông)",
+   "Phút": 25,
+   "Món liên quan": "T5",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S09",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 9,
+   "Việc": "Gà sốt cà chua nấm hương (cấp đông)",
+   "Phút": 15,
+   "Món liên quan": "T6",
+   "Xong": false
+  },
+  {
+   "ID": "W2-S10",
+   "Tuần": 2,
+   "Ngày sơ chế": "2026-12-13",
+   "Bước": 10,
+   "Việc": "Để nguội → chia hộp, dán nhãn. T2–T4 ngăn mát, T5–T6 ngăn đá",
+   "Phút": 10,
+   "Món liên quan": "T2–T6",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S01",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 1,
+   "Việc": "Nấu nồi cơm 4 phần",
+   "Phút": 5,
+   "Món liên quan": "T2, T4, T5, T6",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S02",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 2,
+   "Việc": "Cắt ức gà 5 phần; ướp 1 phần teriyaki (nước tương + đường + tỏi)",
+   "Phút": 15,
+   "Món liên quan": "Tất cả",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S03",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 3,
+   "Việc": "Rửa, cắt nấm đùi gà, kim châm, cà rốt, hành tây; luộc tái bông cải, cải thìa",
+   "Phút": 25,
+   "Món liên quan": "Tất cả",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S04",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 4,
+   "Việc": "Áp chảo gà sốt teriyaki; luộc 1 quả trứng",
+   "Phút": 15,
+   "Món liên quan": "T2",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S05",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 5,
+   "Việc": "Luộc nui, trộn gà + nấm + sốt kem sữa, rắc phô mai (nướng hoặc quay vi sóng cho chảy)",
+   "Phút": 20,
+   "Món liên quan": "T3",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S06",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 6,
+   "Việc": "Xào riêng cà rốt, cải thìa, nấm kim châm; ốp la trứng; gà xé cho cơm trộn",
+   "Phút": 15,
+   "Món liên quan": "T4",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S07",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 7,
+   "Việc": "Xào gà sả ớt nấm đùi gà (cấp đông)",
+   "Phút": 10,
+   "Món liên quan": "T5",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S08",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 8,
+   "Việc": "Nấu cà ri gà rau củ nấm (cấp đông)",
+   "Phút": 25,
+   "Món liên quan": "T6",
+   "Xong": false
+  },
+  {
+   "ID": "W3-S09",
+   "Tuần": 3,
+   "Ngày sơ chế": "2026-12-20",
+   "Bước": 9,
+   "Việc": "Để nguội → chia hộp, dán nhãn. T2–T4 ngăn mát, T5–T6 ngăn đá",
+   "Phút": 10,
+   "Món liên quan": "T2–T6",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S01",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 1,
+   "Việc": "Nấu nồi cơm 4 phần (để 1 phần nguội cho cơm chiên T4)",
+   "Phút": 5,
+   "Món liên quan": "T2–T6",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S02",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 2,
+   "Việc": "Cắt ức gà 5 phần; luộc xé 1 phần cho trứng chưng T3",
+   "Phút": 15,
+   "Món liên quan": "Tất cả",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S03",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 3,
+   "Việc": "Rửa, cắt nấm đùi gà, kim châm, nấm rơm, cà rốt, hành tây; luộc cải thìa, cà rốt",
+   "Phút": 25,
+   "Món liên quan": "Tất cả",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S04",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 4,
+   "Việc": "Gà sốt nấm kem (stroganoff)",
+   "Phút": 20,
+   "Món liên quan": "T2",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S05",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 5,
+   "Việc": "Trứng chưng sữa với nấm rơm + gà xé (hấp 15 phút)",
+   "Phút": 20,
+   "Món liên quan": "T3",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S06",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 6,
+   "Việc": "Cơm chiên cà ri gà trứng (dùng ½ phần viên cà ri)",
+   "Phút": 10,
+   "Món liên quan": "T4",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S07",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 7,
+   "Việc": "Gà kho nấm rơm (cấp đông)",
+   "Phút": 20,
+   "Món liên quan": "T5",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S08",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 8,
+   "Việc": "Cà ri gà nấm cho doria (cấp đông; sáng T6 rắc phô mai rồi quay)",
+   "Phút": 20,
+   "Món liên quan": "T6",
+   "Xong": false
+  },
+  {
+   "ID": "W4-S09",
+   "Tuần": 4,
+   "Ngày sơ chế": "2026-12-27",
+   "Bước": 9,
+   "Việc": "Để nguội → chia hộp, dán nhãn. T2–T4 ngăn mát, T5–T6 ngăn đá. T6 01/01 nghỉ lễ: có thể để dành",
+   "Phút": 10,
+   "Món liên quan": "T2–T6",
+   "Xong": false
+  }
+ ],
+ "usage": [
+  {
+   "ID": "W1-T2-P01",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W1-T2-P07",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 0.25
+  },
+  {
+   "ID": "W1-T2-P13",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.06
+  },
+  {
+   "ID": "W1-T2-P12",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.05
+  },
+  {
+   "ID": "W1-T2-P14",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P14",
+   "Mặt hàng": "Bí đỏ",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T2-P20",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P20",
+   "Mặt hàng": "Viên cà ri Nhật (S&B Golden Curry)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T2-P04",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Lượng dùng (đơn vị mua)": 0.125
+  },
+  {
+   "ID": "W1-T2-P23",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W1-T2-P17",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Lượng dùng (đơn vị mua)": 0.3
+  },
+  {
+   "ID": "W1-T2-P19",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T2-P24",
+   "Món (ID)": "W1-T2",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W1-T3-P01",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W1-T3-P07",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 0.25
+  },
+  {
+   "ID": "W1-T3-P09",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W1-T3-P04",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Lượng dùng (đơn vị mua)": 0.25
+  },
+  {
+   "ID": "W1-T3-P05",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P05",
+   "Mặt hàng": "Phô mai lát Chesdale Cheddar",
+   "Lượng dùng (đơn vị mua)": 0.1667
+  },
+  {
+   "ID": "W1-T3-P21",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P21",
+   "Mặt hàng": "Nui",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W1-T3-P15",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P15",
+   "Mặt hàng": "Bông cải xanh đông lạnh MM",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T3-P03",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W1-T3-P12",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W1-T3-P19",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T3-P24",
+   "Món (ID)": "W1-T3",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W1-T4-P01",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W1-T4-P03",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W1-T4-P09",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W1-T4-P12",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.03
+  },
+  {
+   "ID": "W1-T4-P13",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.03
+  },
+  {
+   "ID": "W1-T4-P23",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W1-T4-P16",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W1-T4-P19",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T4-P24",
+   "Món (ID)": "W1-T4",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W1-T5-P01",
+   "Món (ID)": "W1-T5",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W1-T5-P07",
+   "Món (ID)": "W1-T5",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 1.0
+  },
+  {
+   "ID": "W1-T5-P13",
+   "Món (ID)": "W1-T5",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W1-T5-P22",
+   "Món (ID)": "W1-T5",
+   "Mã giá": "P22",
+   "Mặt hàng": "Dầu hào Kum Chun Lee Kum Kee",
+   "Lượng dùng (đơn vị mua)": 0.05
+  },
+  {
+   "ID": "W1-T5-P23",
+   "Món (ID)": "W1-T5",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W1-T5-P15",
+   "Món (ID)": "W1-T5",
+   "Mã giá": "P15",
+   "Mặt hàng": "Bông cải xanh đông lạnh MM",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T5-P19",
+   "Món (ID)": "W1-T5",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T5-P24",
+   "Món (ID)": "W1-T5",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W1-T6-P01",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W1-T6-P07",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W1-T6-P12",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.05
+  },
+  {
+   "ID": "W1-T6-P14",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P14",
+   "Mặt hàng": "Bí đỏ",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T6-P20",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P20",
+   "Mặt hàng": "Viên cà ri Nhật (S&B Golden Curry)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T6-P05",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P05",
+   "Mặt hàng": "Phô mai lát Chesdale Cheddar",
+   "Lượng dùng (đơn vị mua)": 0.1667
+  },
+  {
+   "ID": "W1-T6-P23",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W1-T6-P19",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W1-T6-P24",
+   "Món (ID)": "W1-T6",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W2-T2-P01",
+   "Món (ID)": "W2-T2",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W2-T2-P11",
+   "Món (ID)": "W2-T2",
+   "Mã giá": "P11",
+   "Mặt hàng": "Nấm hương tươi",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W2-T2-P22",
+   "Món (ID)": "W2-T2",
+   "Mã giá": "P22",
+   "Mặt hàng": "Dầu hào Kum Chun Lee Kum Kee",
+   "Lượng dùng (đơn vị mua)": 0.03
+  },
+  {
+   "ID": "W2-T2-P23",
+   "Món (ID)": "W2-T2",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W2-T2-P15",
+   "Món (ID)": "W2-T2",
+   "Mã giá": "P15",
+   "Mặt hàng": "Bông cải xanh đông lạnh MM",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W2-T2-P19",
+   "Món (ID)": "W2-T2",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W2-T2-P24",
+   "Món (ID)": "W2-T2",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W2-T3-P01",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.08
+  },
+  {
+   "ID": "W2-T3-P03",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Lượng dùng (đơn vị mua)": 0.3
+  },
+  {
+   "ID": "W2-T3-P04",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Lượng dùng (đơn vị mua)": 0.125
+  },
+  {
+   "ID": "W2-T3-P05",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P05",
+   "Mặt hàng": "Phô mai lát Chesdale Cheddar",
+   "Lượng dùng (đơn vị mua)": 0.0833
+  },
+  {
+   "ID": "W2-T3-P09",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W2-T3-P12",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W2-T3-P23",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W2-T3-P17",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Lượng dùng (đơn vị mua)": 0.3
+  },
+  {
+   "ID": "W2-T3-P19",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W2-T3-P24",
+   "Món (ID)": "W2-T3",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W2-T4-P01",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W2-T4-P21",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P21",
+   "Mặt hàng": "Nui",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W2-T4-P07",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W2-T4-P09",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W2-T4-P12",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W2-T4-P13",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W2-T4-P22",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P22",
+   "Mặt hàng": "Dầu hào Kum Chun Lee Kum Kee",
+   "Lượng dùng (đơn vị mua)": 0.03
+  },
+  {
+   "ID": "W2-T4-P16",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W2-T4-P19",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W2-T4-P24",
+   "Món (ID)": "W2-T4",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W2-T5-P01",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W2-T5-P14",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P14",
+   "Mặt hàng": "Bí đỏ",
+   "Lượng dùng (đơn vị mua)": 0.15
+  },
+  {
+   "ID": "W2-T5-P13",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.06
+  },
+  {
+   "ID": "W2-T5-P12",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W2-T5-P20",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P20",
+   "Mặt hàng": "Viên cà ri Nhật (S&B Golden Curry)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W2-T5-P04",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Lượng dùng (đơn vị mua)": 0.125
+  },
+  {
+   "ID": "W2-T5-P23",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W2-T5-P17",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Lượng dùng (đơn vị mua)": 0.3
+  },
+  {
+   "ID": "W2-T5-P19",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W2-T5-P24",
+   "Món (ID)": "W2-T5",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W2-T6-P01",
+   "Món (ID)": "W2-T6",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W2-T6-P18",
+   "Món (ID)": "W2-T6",
+   "Mã giá": "P18",
+   "Mặt hàng": "Cà chua",
+   "Lượng dùng (đơn vị mua)": 0.6
+  },
+  {
+   "ID": "W2-T6-P11",
+   "Món (ID)": "W2-T6",
+   "Mã giá": "P11",
+   "Mặt hàng": "Nấm hương tươi",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W2-T6-P07",
+   "Món (ID)": "W2-T6",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W2-T6-P23",
+   "Món (ID)": "W2-T6",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W2-T6-P16",
+   "Món (ID)": "W2-T6",
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W2-T6-P19",
+   "Món (ID)": "W2-T6",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W2-T6-P24",
+   "Món (ID)": "W2-T6",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W3-T2-P01",
+   "Món (ID)": "W3-T2",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W3-T2-P13",
+   "Món (ID)": "W3-T2",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.03
+  },
+  {
+   "ID": "W3-T2-P23",
+   "Món (ID)": "W3-T2",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W3-T2-P15",
+   "Món (ID)": "W3-T2",
+   "Mã giá": "P15",
+   "Mặt hàng": "Bông cải xanh đông lạnh MM",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T2-P03",
+   "Món (ID)": "W3-T2",
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T2-P19",
+   "Món (ID)": "W3-T2",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T2-P24",
+   "Món (ID)": "W3-T2",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W3-T3-P01",
+   "Món (ID)": "W3-T3",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W3-T3-P21",
+   "Món (ID)": "W3-T3",
+   "Mã giá": "P21",
+   "Mặt hàng": "Nui",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W3-T3-P07",
+   "Món (ID)": "W3-T3",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W3-T3-P04",
+   "Món (ID)": "W3-T3",
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Lượng dùng (đơn vị mua)": 0.25
+  },
+  {
+   "ID": "W3-T3-P05",
+   "Món (ID)": "W3-T3",
+   "Mã giá": "P05",
+   "Mặt hàng": "Phô mai lát Chesdale Cheddar",
+   "Lượng dùng (đơn vị mua)": 0.1667
+  },
+  {
+   "ID": "W3-T3-P17",
+   "Món (ID)": "W3-T3",
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Lượng dùng (đơn vị mua)": 0.3
+  },
+  {
+   "ID": "W3-T3-P19",
+   "Món (ID)": "W3-T3",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T3-P24",
+   "Món (ID)": "W3-T3",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W3-T4-P01",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W3-T4-P03",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T4-P09",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W3-T4-P12",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.05
+  },
+  {
+   "ID": "W3-T4-P16",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W3-T4-P15",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P15",
+   "Mặt hàng": "Bông cải xanh đông lạnh MM",
+   "Lượng dùng (đơn vị mua)": 0.05
+  },
+  {
+   "ID": "W3-T4-P23",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W3-T4-P19",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T4-P24",
+   "Món (ID)": "W3-T4",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W3-T5-P01",
+   "Món (ID)": "W3-T5",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W3-T5-P07",
+   "Món (ID)": "W3-T5",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 1.0
+  },
+  {
+   "ID": "W3-T5-P13",
+   "Món (ID)": "W3-T5",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W3-T5-P23",
+   "Món (ID)": "W3-T5",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W3-T5-P16",
+   "Món (ID)": "W3-T5",
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W3-T5-P19",
+   "Món (ID)": "W3-T5",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T5-P24",
+   "Món (ID)": "W3-T5",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W3-T6-P01",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W3-T6-P09",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W3-T6-P12",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.05
+  },
+  {
+   "ID": "W3-T6-P13",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.06
+  },
+  {
+   "ID": "W3-T6-P20",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P20",
+   "Mặt hàng": "Viên cà ri Nhật (S&B Golden Curry)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T6-P04",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Lượng dùng (đơn vị mua)": 0.125
+  },
+  {
+   "ID": "W3-T6-P23",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W3-T6-P17",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Lượng dùng (đơn vị mua)": 0.3
+  },
+  {
+   "ID": "W3-T6-P19",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W3-T6-P24",
+   "Món (ID)": "W3-T6",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W4-T2-P01",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W4-T2-P07",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W4-T2-P09",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W4-T2-P13",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W4-T2-P04",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Lượng dùng (đơn vị mua)": 0.25
+  },
+  {
+   "ID": "W4-T2-P12",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.06
+  },
+  {
+   "ID": "W4-T2-P23",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W4-T2-P19",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W4-T2-P24",
+   "Món (ID)": "W4-T2",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W4-T3-P01",
+   "Món (ID)": "W4-T3",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.06
+  },
+  {
+   "ID": "W4-T3-P03",
+   "Món (ID)": "W4-T3",
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Lượng dùng (đơn vị mua)": 0.3
+  },
+  {
+   "ID": "W4-T3-P04",
+   "Món (ID)": "W4-T3",
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Lượng dùng (đơn vị mua)": 0.125
+  },
+  {
+   "ID": "W4-T3-P10",
+   "Món (ID)": "W4-T3",
+   "Mã giá": "P10",
+   "Mặt hàng": "Nấm rơm tươi",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W4-T3-P23",
+   "Món (ID)": "W4-T3",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W4-T3-P16",
+   "Món (ID)": "W4-T3",
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W4-T3-P19",
+   "Món (ID)": "W4-T3",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W4-T3-P24",
+   "Món (ID)": "W4-T3",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W4-T4-P01",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W4-T4-P03",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W4-T4-P20",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P20",
+   "Mặt hàng": "Viên cà ri Nhật (S&B Golden Curry)",
+   "Lượng dùng (đơn vị mua)": 0.05
+  },
+  {
+   "ID": "W4-T4-P13",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W4-T4-P12",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W4-T4-P23",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W4-T4-P17",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Lượng dùng (đơn vị mua)": 0.3
+  },
+  {
+   "ID": "W4-T4-P19",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W4-T4-P24",
+   "Món (ID)": "W4-T4",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W4-T5-P01",
+   "Món (ID)": "W4-T5",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W4-T5-P10",
+   "Món (ID)": "W4-T5",
+   "Mã giá": "P10",
+   "Mặt hàng": "Nấm rơm tươi",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W4-T5-P22",
+   "Món (ID)": "W4-T5",
+   "Mã giá": "P22",
+   "Mặt hàng": "Dầu hào Kum Chun Lee Kum Kee",
+   "Lượng dùng (đơn vị mua)": 0.03
+  },
+  {
+   "ID": "W4-T5-P23",
+   "Món (ID)": "W4-T5",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W4-T5-P16",
+   "Món (ID)": "W4-T5",
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Lượng dùng (đơn vị mua)": 0.2
+  },
+  {
+   "ID": "W4-T5-P19",
+   "Món (ID)": "W4-T5",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W4-T5-P24",
+   "Món (ID)": "W4-T5",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  },
+  {
+   "ID": "W4-T6-P01",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Lượng dùng (đơn vị mua)": 0.12
+  },
+  {
+   "ID": "W4-T6-P07",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Lượng dùng (đơn vị mua)": 0.5
+  },
+  {
+   "ID": "W4-T6-P12",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Lượng dùng (đơn vị mua)": 0.05
+  },
+  {
+   "ID": "W4-T6-P13",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Lượng dùng (đơn vị mua)": 0.04
+  },
+  {
+   "ID": "W4-T6-P20",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P20",
+   "Mặt hàng": "Viên cà ri Nhật (S&B Golden Curry)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W4-T6-P05",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P05",
+   "Mặt hàng": "Phô mai lát Chesdale Cheddar",
+   "Lượng dùng (đơn vị mua)": 0.1667
+  },
+  {
+   "ID": "W4-T6-P23",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.02
+  },
+  {
+   "ID": "W4-T6-P19",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Lượng dùng (đơn vị mua)": 0.1
+  },
+  {
+   "ID": "W4-T6-P24",
+   "Món (ID)": "W4-T6",
+   "Mã giá": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Lượng dùng (đơn vị mua)": 0.015
+  }
  ]
 };
 
@@ -964,11 +2570,24 @@ function setup() {
   writeTable_(ss, 'menu', SEED.menu);
   writeTable_(ss, 'shopping', SEED.shopping);
   writeTable_(ss, 'settings', SEED.settings);
+  writeTable_(ss, 'prep', SEED.prep);
+  writeTable_(ss, 'usage', SEED.usage);
   const sh = ss.getSheetByName('Sheet1') || ss.getSheetByName('Trang tính1');
   if (sh && ss.getSheets().length > 1) ss.deleteSheet(sh);
   const token = getToken_(true);
   Logger.log('TOKEN cho trang web: ' + token);
   return token;
+}
+
+/**
+ * Chỉ tạo (hoặc làm mới) 2 tab Prep (lịch sơ chế) và Usage (định mức nguyên liệu).
+ * KHÔNG đụng tới Menu / Shopping / Prices / Settings – dùng khi đã chạy setup() trước đó.
+ */
+function setupExtra() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  writeTable_(ss, 'prep', SEED.prep);
+  writeTable_(ss, 'usage', SEED.usage);
+  Logger.log('Đã tạo tab Prep và Usage.');
 }
 
 /** Chạy hàm này nếu quên token. */
@@ -1003,7 +2622,7 @@ function writeTable_(ss, key, rows) {
     .setFontWeight('bold').setBackground('#1f2937').setFontColor('#ffffff');
   const body = sh.getRange(2, 1, values.length, headers.length);
   // Ngày & mã giữ dạng chữ để không lệch múi giờ
-  ['Ngày', 'ID', 'Mã giá', 'Khoá', 'Cập nhật'].forEach(h => {
+  ['Ngày', 'ID', 'Mã giá', 'Khoá', 'Cập nhật', 'Ngày sơ chế', 'Món (ID)'].forEach(h => {
     const c = headers.indexOf(h);
     if (c >= 0) sh.getRange(2, c + 1, values.length, 1).setNumberFormat('@');
   });
@@ -1026,6 +2645,7 @@ function writeTable_(ss, key, rows) {
     sh.getRange(2, col('Trạng thái'), values.length, 1).setDataValidation(rule);
     sh.getRange(2, col('Chi phí/bữa (ước tính)'), values.length, 1).setNumberFormat('#,##0');
   }
+  if (key === 'prep') sh.getRange(2, col('Xong'), values.length, 1).insertCheckboxes();
   if (key === 'prices') sh.getRange(2, col('Giá (VND)'), values.length, 1).setNumberFormat('#,##0');
   sh.autoResizeColumns(1, headers.length);
 }
