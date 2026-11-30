@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cơm hộp – Meal plan tháng</title>
+<meta name="theme-color" content="#fbf7f0">
+<style>
+:root{
+  --bg:#fbf7f0; --card:#ffffff; --ink:#2b2620; --muted:#857a6c; --line:#ebe3d6;
+  --accent:#d9622b; --accent-soft:#fbe6da; --green:#3f8f5a; --green-soft:#e1f1e6;
+  --blue:#3b6ea8; --blue-soft:#e2ecf7; --warn:#b7791f; --warn-soft:#fbefd8; --red:#c0392b;
+  --r:14px; --shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(251,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:700}
+h1{font-size:17px;margin:0;line-height:1.2}
+.sub{font-size:12px;color:var(--muted)}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+.chip.ok{background:var(--green-soft);color:var(--green)}
+.iconbtn{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 16px 96px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{border:0;background:none;padding:10px 4px 12px;font-size:12px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button .ic{font-size:19px;line-height:1}
+nav.tabs button.on{color:var(--accent);font-weight:600}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.weeks button{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.weeks button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.stat .v{font-size:18px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .h{font-size:11px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:10px}
+.meal-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.dish{font-size:16px;font-weight:650;margin:3px 0 2px;cursor:text}
+.dish:hover{text-decoration:underline dotted var(--muted)}
+.side{color:var(--muted);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font-size:12px;padding:3px 8px;border-radius:8px;background:#f3eee6;font-variant-numeric:tabular-nums}
+.tag.kcal{background:var(--accent-soft);color:#9a3e12;font-weight:600}
+.tag.cold{background:var(--blue-soft);color:var(--blue)}
+.tag.frz{background:#e9e4f6;color:#5b4b9a}
+.tag.over{background:var(--warn-soft);color:var(--warn)}
+.ingr{font-size:12px;color:var(--muted)}
+.note{font-size:12px;color:var(--warn);margin-top:6px}
+.seg{display:flex;background:#f3eee6;border-radius:10px;padding:3px;gap:3px;margin-top:10px}
+.seg button{flex:1;border:0;background:none;border-radius:8px;padding:6px 4px;font-size:13px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button.on.done{color:var(--green)}
+.list .row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line)}
+.list .row:last-child{border-bottom:0}
+.list{padding:0;overflow:hidden}
+.row .name{font-weight:550}
+.row .meta{font-size:12px;color:var(--muted)}
+.row.bought .name{text-decoration:line-through;color:var(--muted)}
+.chk{width:22px;height:22px;accent-color:var(--green);cursor:pointer}
+.money{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.money input{width:92px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin-top:4px;background:#fffdf9}
+.badge{font-size:11px;padding:2px 6px;border-radius:6px;background:var(--green-soft);color:var(--green);margin-left:4px;white-space:nowrap}
+.badge.est{background:var(--warn-soft);color:var(--warn)}
+.prow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow input{width:110px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-variant-numeric:tabular-nums;background:#fffdf9}
+.section-title{font-size:13px;font-weight:700;color:var(--muted);margin:18px 2px 8px;text-transform:uppercase;letter-spacing:.04em}
+.bars .b{display:grid;grid-template-columns:58px 1fr 84px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.track{height:12px;background:#f3eee6;border-radius:6px;position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#e8b89c}
+.fill.act{background:var(--accent);height:6px;top:3px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tips li{margin:6px 0}
+.btn{border:0;background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#f3eee6;color:var(--ink)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.add select{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+.add input{width:70px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+dialog{border:0;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(30,20,10,.35)}
+.dlg{padding:18px}
+.dlg h2{margin:0 0 6px;font-size:18px}
+.dlg label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+.dlg input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffdf9}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.small{font-size:12px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%}
+#toast.show{opacity:1}
+.empty{text-align:center;color:var(--muted);padding:30px}
+@media (max-width:420px){.summary .stat .v{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo">🍱</div>
+    <div>
+      <h1>Cơm hộp tháng này</h1>
+      <div class="sub" id="sub">Trưa T2–T6 · tăng cân</div>
+    </div>
+    <span class="chip" id="conn">Demo</span>
+    <button class="iconbtn" id="openSettings" aria-label="Cài đặt">⚙︎</button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs"><div class="in">
+  <button data-tab="menu" class="on"><span class="ic">🍛</span>Thực đơn</button>
+  <button data-tab="shop"><span class="ic">🛒</span>Đi chợ</button>
+  <button data-tab="prices"><span class="ic">🏷️</span>Bảng giá</button>
+  <button data-tab="stats"><span class="ic">📊</span>Tổng quan</button>
+</div></nav>
+
+<dialog id="settings"><form class="dlg" method="dialog">
+  <h2>Kết nối Google Sheet</h2>
+  <div class="small">Dán URL ứng dụng web (kết thúc bằng <b>/exec</b>) và token in ra khi chạy <code>setup()</code>. Thông tin chỉ lưu trên trình duyệt này.</div>
+  <label for="url">Apps Script URL</label>
+  <input id="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+  <label for="token">Token</label>
+  <input id="token" placeholder="token" autocomplete="off">
+  <div class="acts">
+    <button class="btn ghost" value="demo" id="useDemo">Dùng demo</button>
+    <button class="btn" value="save" id="saveSettings">Lưu & tải</button>
+  </div>
+</form></dialog>
+
+<div id="toast"></div>
+
+<script>
+const SEED = {
+ "menu": [
+  {
+   "ID": "W1-T2",
+   "Tuần": 1,
+   "Thứ": "T2",
+   "Ngày": "2026-12-07",
+   "Món chính": "Cà ri gà nấm nấu sữa",
+   "Ăn kèm": "Cơm + dưa leo",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Hành tây, Cà rốt Đà Lạt, Bí đỏ, Viên cà ri Nhật, Sữa tiệt trùng Vinamilk nguyên chất, Dưa leo Đà Lạt We Are Fresh",
+   "Chi phí/bữa (ước tính)": 48500,
+   "Calo (kcal)": 980,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-T3",
+   "Tuần": 1,
+   "Thứ": "T3",
+   "Ngày": "2026-12-08",
+   "Món chính": "Gà sốt kem nấm",
+   "Ăn kèm": "Nui + bông cải + trứng cuộn rau củ",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Nấm kim châm VN, Sữa tiệt trùng Vinamilk nguyên chất, Phô mai lát Chesdale Cheddar, Nui, Bông cải xanh đông lạnh MM, Trứng gà Happy Egg số 2, Cà rốt Đà Lạt",
+   "Chi phí/bữa (ước tính)": 70500,
+   "Calo (kcal)": 1120,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-T4",
+   "Tuần": 1,
+   "Thứ": "T4",
+   "Ngày": "2026-12-09",
+   "Món chính": "Cơm chiên gà, trứng, nấm",
+   "Ăn kèm": "Cải thìa luộc",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Nấm kim châm VN, Cà rốt Đà Lạt, Hành tây, Cải thìa",
+   "Chi phí/bữa (ước tính)": 35500,
+   "Calo (kcal)": 910,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-T5",
+   "Tuần": 1,
+   "Thứ": "T5",
+   "Ngày": "2026-12-10",
+   "Món chính": "Gà xào nấm đùi gà sốt dầu hào",
+   "Ăn kèm": "Cơm + bông cải luộc",
+   "Bảo quản": "Cấp đông",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Hành tây, Dầu hào Kum Chun Lee Kum Kee, Bông cải xanh đông lạnh MM",
+   "Chi phí/bữa (ước tính)": 56500,
+   "Calo (kcal)": 830,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-T6",
+   "Tuần": 1,
+   "Thứ": "T6",
+   "Ngày": "2026-12-11",
+   "Món chính": "Cơm cà ri đút lò kiểu doria",
+   "Ăn kèm": "Phô mai rắc mặt",
+   "Bảo quản": "Cấp đông",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Cà rốt Đà Lạt, Bí đỏ, Viên cà ri Nhật, Phô mai lát Chesdale Cheddar",
+   "Chi phí/bữa (ước tính)": 58500,
+   "Calo (kcal)": 1030,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-T2",
+   "Tuần": 2,
+   "Thứ": "T2",
+   "Ngày": "2026-12-14",
+   "Món chính": "Gà kho gừng nấm hương",
+   "Ăn kèm": "Cơm + bông cải luộc",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm hương tươi, Dầu hào Kum Chun Lee Kum Kee, Bông cải xanh đông lạnh MM",
+   "Chi phí/bữa (ước tính)": 39000,
+   "Calo (kcal)": 770,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-T3",
+   "Tuần": 2,
+   "Thứ": "T3",
+   "Ngày": "2026-12-15",
+   "Món chính": "Trứng chiên rau củ nấm phô mai (frittata) + gà xé",
+   "Ăn kèm": "Cơm + dưa leo",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Sữa tiệt trùng Vinamilk nguyên chất, Phô mai lát Chesdale Cheddar, Nấm kim châm VN, Cà rốt Đà Lạt, Dưa leo Đà Lạt We Are Fresh",
+   "Chi phí/bữa (ước tính)": 46000,
+   "Calo (kcal)": 1030,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-T4",
+   "Tuần": 2,
+   "Thứ": "T4",
+   "Ngày": "2026-12-16",
+   "Món chính": "Nui xào gà nấm rau củ",
+   "Ăn kèm": "Cải thìa luộc",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nui, Nấm đùi gà tươi VN, Nấm kim châm VN, Cà rốt Đà Lạt, Hành tây, Dầu hào Kum Chun Lee Kum Kee, Cải thìa",
+   "Chi phí/bữa (ước tính)": 48500,
+   "Calo (kcal)": 750,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-T5",
+   "Tuần": 2,
+   "Thứ": "T5",
+   "Ngày": "2026-12-17",
+   "Món chính": "Cà ri gà bí đỏ",
+   "Ăn kèm": "Cơm + dưa leo",
+   "Bảo quản": "Cấp đông",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Bí đỏ, Hành tây, Cà rốt Đà Lạt, Viên cà ri Nhật, Sữa tiệt trùng Vinamilk nguyên chất, Dưa leo Đà Lạt We Are Fresh",
+   "Chi phí/bữa (ước tính)": 42500,
+   "Calo (kcal)": 970,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-T6",
+   "Tuần": 2,
+   "Thứ": "T6",
+   "Ngày": "2026-12-18",
+   "Món chính": "Gà sốt cà chua nấm hương",
+   "Ăn kèm": "Cơm + cải thìa luộc",
+   "Bảo quản": "Cấp đông",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Cà chua, Nấm hương tươi, Nấm đùi gà tươi VN, Cải thìa",
+   "Chi phí/bữa (ước tính)": 60500,
+   "Calo (kcal)": 830,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-T2",
+   "Tuần": 3,
+   "Thứ": "T2",
+   "Ngày": "2026-12-21",
+   "Món chính": "Gà áp chảo sốt teriyaki",
+   "Ăn kèm": "Cơm + bông cải + trứng luộc",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Hành tây, Bông cải xanh đông lạnh MM, Trứng gà Happy Egg số 2",
+   "Chi phí/bữa (ước tính)": 28500,
+   "Calo (kcal)": 820,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-T3",
+   "Tuần": 3,
+   "Thứ": "T3",
+   "Ngày": "2026-12-22",
+   "Món chính": "Nui đút lò gà nấm sốt kem phô mai",
+   "Ăn kèm": "Dưa leo",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nui, Nấm đùi gà tươi VN, Sữa tiệt trùng Vinamilk nguyên chất, Phô mai lát Chesdale Cheddar, Dưa leo Đà Lạt We Are Fresh",
+   "Chi phí/bữa (ước tính)": 63500,
+   "Calo (kcal)": 950,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-T4",
+   "Tuần": 3,
+   "Thứ": "T4",
+   "Ngày": "2026-12-23",
+   "Món chính": "Cơm trộn kiểu Hàn: gà, trứng, rau củ, nấm",
+   "Ăn kèm": "Cải thìa + cà rốt xào",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Nấm kim châm VN, Cà rốt Đà Lạt, Cải thìa, Bông cải xanh đông lạnh MM",
+   "Chi phí/bữa (ước tính)": 35500,
+   "Calo (kcal)": 850,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-T5",
+   "Tuần": 3,
+   "Thứ": "T5",
+   "Ngày": "2026-12-24",
+   "Món chính": "Gà xào sả ớt nấm đùi gà",
+   "Ăn kèm": "Cơm + cải thìa luộc",
+   "Bảo quản": "Cấp đông",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Hành tây, Cải thìa",
+   "Chi phí/bữa (ước tính)": 52000,
+   "Calo (kcal)": 800,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-T6",
+   "Tuần": 3,
+   "Thứ": "T6",
+   "Ngày": "2026-12-25",
+   "Món chính": "Cà ri gà rau củ nấm",
+   "Ăn kèm": "Cơm + dưa leo",
+   "Bảo quản": "Cấp đông",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm kim châm VN, Cà rốt Đà Lạt, Hành tây, Viên cà ri Nhật, Sữa tiệt trùng Vinamilk nguyên chất, Dưa leo Đà Lạt We Are Fresh",
+   "Chi phí/bữa (ước tính)": 45500,
+   "Calo (kcal)": 970,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-T2",
+   "Tuần": 4,
+   "Thứ": "T2",
+   "Ngày": "2026-12-28",
+   "Món chính": "Gà sốt nấm kem (stroganoff)",
+   "Ăn kèm": "Cơm + cà rốt luộc",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Nấm kim châm VN, Hành tây, Sữa tiệt trùng Vinamilk nguyên chất, Cà rốt Đà Lạt",
+   "Chi phí/bữa (ước tính)": 50000,
+   "Calo (kcal)": 920,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-T3",
+   "Tuần": 4,
+   "Thứ": "T3",
+   "Ngày": "2026-12-29",
+   "Món chính": "Trứng chưng sữa nấm gà xé",
+   "Ăn kèm": "Cơm + cải thìa luộc",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Sữa tiệt trùng Vinamilk nguyên chất, Nấm rơm tươi, Cải thìa",
+   "Chi phí/bữa (ước tính)": 40500,
+   "Calo (kcal)": 910,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-T4",
+   "Tuần": 4,
+   "Thứ": "T4",
+   "Ngày": "2026-12-30",
+   "Món chính": "Cơm chiên cà ri gà trứng",
+   "Ăn kèm": "Dưa leo",
+   "Bảo quản": "Ngăn mát",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Viên cà ri Nhật, Hành tây, Cà rốt Đà Lạt, Dưa leo Đà Lạt We Are Fresh",
+   "Chi phí/bữa (ước tính)": 35000,
+   "Calo (kcal)": 950,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-T5",
+   "Tuần": 4,
+   "Thứ": "T5",
+   "Ngày": "2026-12-31",
+   "Món chính": "Gà kho nấm rơm",
+   "Ăn kèm": "Cơm + cải thìa luộc",
+   "Bảo quản": "Cấp đông",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm rơm tươi, Dầu hào Kum Chun Lee Kum Kee, Cải thìa",
+   "Chi phí/bữa (ước tính)": 35000,
+   "Calo (kcal)": 750,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-T6",
+   "Tuần": 4,
+   "Thứ": "T6",
+   "Ngày": "2027-01-01",
+   "Món chính": "Cơm cà ri đút lò kiểu doria",
+   "Ăn kèm": "Phô mai rắc mặt",
+   "Bảo quản": "Cấp đông",
+   "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Cà rốt Đà Lạt, Hành tây, Viên cà ri Nhật, Phô mai lát Chesdale Cheddar",
+   "Chi phí/bữa (ước tính)": 57500,
+   "Calo (kcal)": 1020,
+   "Trạng thái": "Chưa nấu",
+   "Ghi chú": "Nghỉ Tết Dương lịch – có thể ăn ở nhà"
+  }
+ ],
+ "shopping": [
+  {
+   "ID": "W1-01",
+   "Tuần": 1,
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Số lượng (đơn vị mua)": 0.6,
+   "Thành tiền dự tính": 66000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "600g, luộc/áp chảo sẵn Chủ nhật"
+  },
+  {
+   "ID": "W1-02",
+   "Tuần": 1,
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 28000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng cho tuần 1–2"
+  },
+  {
+   "ID": "W1-03",
+   "Tuần": 1,
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 35800,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Hộp nhỏ chưa mở để được lâu"
+  },
+  {
+   "ID": "W1-04",
+   "Tuần": 1,
+   "Mã giá": "P05",
+   "Mặt hàng": "Phô mai lát Chesdale Cheddar",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 85500,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng cả tháng"
+  },
+  {
+   "ID": "W1-05",
+   "Tuần": 1,
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Số lượng (đơn vị mua)": 2,
+   "Thành tiền dự tính": 58400,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-06",
+   "Tuần": 1,
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 13000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-07",
+   "Tuần": 1,
+   "Mã giá": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 20000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng cả tháng"
+  },
+  {
+   "ID": "W1-08",
+   "Tuần": 1,
+   "Mã giá": "P13",
+   "Mặt hàng": "Hành tây",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 30000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng cả tháng"
+  },
+  {
+   "ID": "W1-09",
+   "Tuần": 1,
+   "Mã giá": "P14",
+   "Mặt hàng": "Bí đỏ",
+   "Số lượng (đơn vị mua)": 0.5,
+   "Thành tiền dự tính": 12500,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Khoảng 500g"
+  },
+  {
+   "ID": "W1-10",
+   "Tuần": 1,
+   "Mã giá": "P15",
+   "Mặt hàng": "Bông cải xanh đông lạnh MM",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 69000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng tuần 1–3"
+  },
+  {
+   "ID": "W1-11",
+   "Tuần": 1,
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 20000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-12",
+   "Tuần": 1,
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 18000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-13",
+   "Tuần": 1,
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 15000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W1-14",
+   "Tuần": 1,
+   "Mã giá": "P20",
+   "Mặt hàng": "Viên cà ri Nhật (S&B Golden Curry)",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 85000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng cả tháng"
+  },
+  {
+   "ID": "W1-15",
+   "Tuần": 1,
+   "Mã giá": "P21",
+   "Mặt hàng": "Nui",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 25000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng tuần 1–3"
+  },
+  {
+   "ID": "W1-16",
+   "Tuần": 1,
+   "Mã giá": "P22",
+   "Mặt hàng": "Dầu hào Kum Chun Lee Kum Kee",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 32000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng cả tháng"
+  },
+  {
+   "ID": "W2-01",
+   "Tuần": 2,
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Số lượng (đơn vị mua)": 0.6,
+   "Thành tiền dự tính": 66000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-02",
+   "Tuần": 2,
+   "Mã giá": "P11",
+   "Mặt hàng": "Nấm hương tươi",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 27000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-03",
+   "Tuần": 2,
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 29200,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-04",
+   "Tuần": 2,
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 13000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-05",
+   "Tuần": 2,
+   "Mã giá": "P14",
+   "Mặt hàng": "Bí đỏ",
+   "Số lượng (đơn vị mua)": 0.5,
+   "Thành tiền dự tính": 12500,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Khoảng 500g"
+  },
+  {
+   "ID": "W2-06",
+   "Tuần": 2,
+   "Mã giá": "P18",
+   "Mặt hàng": "Cà chua",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 18000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-07",
+   "Tuần": 2,
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 20000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-08",
+   "Tuần": 2,
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 18000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W2-09",
+   "Tuần": 2,
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 15000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-01",
+   "Tuần": 3,
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Số lượng (đơn vị mua)": 0.6,
+   "Thành tiền dự tính": 66000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-02",
+   "Tuần": 3,
+   "Mã giá": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 28000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": "Dùng tuần 3–4"
+  },
+  {
+   "ID": "W3-03",
+   "Tuần": 3,
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Số lượng (đơn vị mua)": 2,
+   "Thành tiền dự tính": 58400,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-04",
+   "Tuần": 3,
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 13000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-05",
+   "Tuần": 3,
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 20000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-06",
+   "Tuần": 3,
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 18000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W3-07",
+   "Tuần": 3,
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 15000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-01",
+   "Tuần": 4,
+   "Mã giá": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Số lượng (đơn vị mua)": 0.6,
+   "Thành tiền dự tính": 66000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-02",
+   "Tuần": 4,
+   "Mã giá": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 35800,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-03",
+   "Tuần": 4,
+   "Mã giá": "P10",
+   "Mặt hàng": "Nấm rơm tươi",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 25000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-04",
+   "Tuần": 4,
+   "Mã giá": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 29200,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-05",
+   "Tuần": 4,
+   "Mã giá": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 13000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-06",
+   "Tuần": 4,
+   "Mã giá": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 20000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-07",
+   "Tuần": 4,
+   "Mã giá": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 18000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  },
+  {
+   "ID": "W4-08",
+   "Tuần": 4,
+   "Mã giá": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Số lượng (đơn vị mua)": 1,
+   "Thành tiền dự tính": 15000,
+   "Đã mua": false,
+   "Giá thực tế": "",
+   "Ghi chú": ""
+  }
+ ],
+ "prices": [
+  {
+   "ID": "P01",
+   "Mặt hàng": "Ức gà phi lê tươi",
+   "Quy cách": "1 kg",
+   "Giá (VND)": 110000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P02",
+   "Mặt hàng": "Gà nướng sốt tiêu tỏi (thay thế nhanh)",
+   "Quy cách": "1 con",
+   "Giá (VND)": 99000,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P03",
+   "Mặt hàng": "Trứng gà Happy Egg số 2",
+   "Quy cách": "hộp 10 quả",
+   "Giá (VND)": 28000,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P04",
+   "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
+   "Quy cách": "lốc 4 x 180ml",
+   "Giá (VND)": 35800,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P05",
+   "Mặt hàng": "Phô mai lát Chesdale Cheddar",
+   "Quy cách": "gói 250g (~12 lát)",
+   "Giá (VND)": 85500,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P06",
+   "Mặt hàng": "Sữa chua Vinamilk không đường (tuỳ chọn)",
+   "Quy cách": "lốc 4 hộp",
+   "Giá (VND)": 24000,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P07",
+   "Mặt hàng": "Nấm đùi gà tươi VN",
+   "Quy cách": "gói 200g",
+   "Giá (VND)": 29200,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P09",
+   "Mặt hàng": "Nấm kim châm VN",
+   "Quy cách": "gói 150g",
+   "Giá (VND)": 13000,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P10",
+   "Mặt hàng": "Nấm rơm tươi",
+   "Quy cách": "gói 200g",
+   "Giá (VND)": 25000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P11",
+   "Mặt hàng": "Nấm hương tươi",
+   "Quy cách": "gói 150g",
+   "Giá (VND)": 27000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P12",
+   "Mặt hàng": "Cà rốt Đà Lạt",
+   "Quy cách": "1 kg",
+   "Giá (VND)": 20000,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P13",
+   "Mặt hàng": "Hành tây",
+   "Quy cách": "1 kg",
+   "Giá (VND)": 30000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P14",
+   "Mặt hàng": "Bí đỏ",
+   "Quy cách": "1 kg",
+   "Giá (VND)": 25000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P15",
+   "Mặt hàng": "Bông cải xanh đông lạnh MM",
+   "Quy cách": "gói 1 kg",
+   "Giá (VND)": 69000,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P16",
+   "Mặt hàng": "Cải thìa",
+   "Quy cách": "500 g",
+   "Giá (VND)": 20000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P17",
+   "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
+   "Quy cách": "gói 500g",
+   "Giá (VND)": 18000,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P18",
+   "Mặt hàng": "Cà chua",
+   "Quy cách": "500 g",
+   "Giá (VND)": 18000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P19",
+   "Mặt hàng": "Gia vị tươi (tỏi, gừng, sả, hành lá, ớt)",
+   "Quy cách": "1 lần mua",
+   "Giá (VND)": 15000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P20",
+   "Mặt hàng": "Viên cà ri Nhật (S&B Golden Curry)",
+   "Quy cách": "hộp ~220g (~10 phần)",
+   "Giá (VND)": 85000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P21",
+   "Mặt hàng": "Nui",
+   "Quy cách": "gói 400g",
+   "Giá (VND)": 25000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P22",
+   "Mặt hàng": "Dầu hào Kum Chun Lee Kum Kee",
+   "Quy cách": "chai 510g",
+   "Giá (VND)": 32000,
+   "Nguồn": "MM An Phú (online)",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P23",
+   "Mặt hàng": "Gạo (thường có sẵn)",
+   "Quy cách": "5 kg",
+   "Giá (VND)": 110000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  },
+  {
+   "ID": "P24",
+   "Mặt hàng": "Dầu ăn (thường có sẵn)",
+   "Quy cách": "chai 1 lít",
+   "Giá (VND)": 55000,
+   "Nguồn": "Ước tính",
+   "Cập nhật": "2026-11-30"
+  }
+ ],
+ "settings": [
+  {
+   "Khoá": "start_date",
+   "Giá trị": "2026-12-07",
+   "Mô tả": "Thứ Hai của tuần 1"
+  },
+  {
+   "Khoá": "budget_min",
+   "Giá trị": 35000,
+   "Mô tả": "Ngân sách tối thiểu/bữa"
+  },
+  {
+   "Khoá": "budget_max",
+   "Giá trị": 50000,
+   "Mô tả": "Ngân sách tối đa/bữa"
+  },
+  {
+   "Khoá": "kcal_lunch",
+   "Giá trị": 800,
+   "Mô tả": "Mục tiêu calo bữa trưa"
+  },
+  {
+   "Khoá": "kcal_day",
+   "Giá trị": 2200,
+   "Mô tả": "Mục tiêu calo cả ngày (tăng cân)"
+  },
+  {
+   "Khoá": "store",
+   "Giá trị": "MM Mega Market An Phú",
+   "Mô tả": "Nơi mua chính"
+  }
+ ]
+};
+
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+
+const S = {
+  tab: 'menu',
+  week: 1,
+  data: JSON.parse(JSON.stringify(SEED)),
+  url: store.get('mp_url') || '',
+  token: store.get('mp_token') || '',
+  live: false
+};
+
+const fmt = n => (Number(n)||0).toLocaleString('vi-VN') + 'đ';
+const k = n => { n = Number(n)||0; return Math.abs(n) >= 1e6 ? (n/1e6).toFixed(2).replace('.',',') + 'tr' : Math.round(n/1000).toLocaleString('vi-VN') + 'k'; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const setting = key => { const r = S.data.settings.find(x => x['Khoá'] === key); return r ? r['Giá trị'] : null; };
+const weekOf = r => Number(r['Tuần']);
+const DAYNAME = {T2:'Thứ Hai',T3:'Thứ Ba',T4:'Thứ Tư',T5:'Thứ Năm',T6:'Thứ Sáu'};
+
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
+
+function priceMap(){ const m={}; S.data.prices.forEach(p => m[p.ID]=Number(p['Giá (VND)'])||0); return m; }
+function recomputeShopping(){
+  const pm = priceMap();
+  S.data.shopping.forEach(s => { s['Thành tiền dự tính'] = Math.round((Number(s['Số lượng (đơn vị mua)'])||0) * (pm[s['Mã giá']]||0)); });
+}
+
+/* ---------- API ---------- */
+async function load(){
+  if (!S.url || !S.token){ S.live=false; S.data = JSON.parse(JSON.stringify(SEED)); render(); return; }
+  setConn('Đang tải…');
+  try{
+    const res = await fetch(S.url + '?action=data&token=' + encodeURIComponent(S.token));
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || 'Lỗi');
+    S.data = j.data; S.live = true; render();
+  }catch(e){
+    S.live=false; S.data = JSON.parse(JSON.stringify(SEED)); render();
+    toast('Không kết nối được Sheet: ' + e.message + ' – đang dùng demo');
+  }
+}
+
+async function save(sheet, id, field, value, revert){
+  if (!S.live){ return; } // demo: chỉ sửa trên máy
+  try{
+    const res = await fetch(S.url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ token:S.token, action:'update', sheet, id, field, value }) });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error);
+    const list = S.data[sheet]; const key = sheet==='settings'?'Khoá':'ID';
+    const i = list.findIndex(r => String(r[key])===String(id)); if (i>=0 && j.row) list[i] = j.row;
+    if (sheet==='prices'){ recomputeShopping(); }
+    render(true);
+  }catch(e){ if (revert) revert(); render(); toast('Lưu thất bại: ' + e.message); }
+}
+
+async function addItem(week, priceId, qty){
+  const p = S.data.prices.find(x => x.ID===priceId); if (!p) return;
+  if (!S.live){
+    const n = S.data.shopping.filter(s => weekOf(s)===week).length + 1;
+    S.data.shopping.push({ID:`W${week}-${String(n).padStart(2,'0')}x`,'Tuần':week,'Mã giá':priceId,'Mặt hàng':p['Mặt hàng'],'Số lượng (đơn vị mua)':qty,'Thành tiền dự tính':Math.round(qty*Number(p['Giá (VND)'])),'Đã mua':false,'Giá thực tế':'','Ghi chú':'Thêm thủ công'});
+    render(); return;
+  }
+  try{
+    const res = await fetch(S.url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ token:S.token, action:'addShopping', week, priceId, qty, note:'Thêm từ web' }) });
+    const j = await res.json(); if (!j.ok) throw new Error(j.error);
+    S.data.shopping.push(j.row); render();
+  }catch(e){ toast('Không thêm được: ' + e.message); }
+}
+
+function update(sheet, id, field, value){
+  const key = sheet==='settings'?'Khoá':'ID';
+  const r = S.data[sheet].find(x => String(x[key])===String(id)); if (!r) return;
+  const old = r[field]; r[field] = value;
+  if (sheet==='prices') recomputeShopping();
+  render(true);
+  save(sheet, id, field, value, () => { r[field] = old; if (sheet==='prices') recomputeShopping(); });
+}
+
+/* ---------- Views ---------- */
+function weekChips(){
+  const weeks = [...new Set(S.data.menu.map(weekOf))].sort((a,b)=>a-b);
+  return '<div class="weeks">' + weeks.map(w => {
+    const d = S.data.menu.filter(m => weekOf(m)===w).map(m => m['Ngày']).sort();
+    const lbl = d.length ? `Tuần ${w} · ${d[0].slice(8,10)}/${d[0].slice(5,7)}` : `Tuần ${w}`;
+    return `<button data-week="${w}" class="${w===S.week?'on':''}">${lbl}</button>`;
+  }).join('') + '</div>';
+}
+
+function viewMenu(){
+  const meals = S.data.menu.filter(m => weekOf(m)===S.week).sort((a,b)=>a['Ngày']<b['Ngày']?-1:1);
+  const target = Number(setting('kcal_lunch'))||800, bmax = Number(setting('budget_max'))||50000;
+  const kc = meals.reduce((a,m)=>a+Number(m['Calo (kcal)']||0),0)/(meals.length||1);
+  const cost = meals.reduce((a,m)=>a+Number(m['Chi phí/bữa (ước tính)']||0),0)/(meals.length||1);
+  const eaten = meals.filter(m => m['Trạng thái']==='Đã ăn').length;
+  let h = weekChips();
+  h += `<div class="summary">
+    <div class="stat"><div class="k">Calo TB</div><div class="v">${Math.round(kc)}</div><div class="h">mục tiêu ${target} kcal</div></div>
+    <div class="stat"><div class="k">Chi phí TB</div><div class="v">${k(cost)}</div><div class="h">ngân sách ≤ ${k(bmax)}</div></div>
+    <div class="stat"><div class="k">Đã ăn</div><div class="v">${eaten}/${meals.length}</div><div class="h">bữa trong tuần</div></div>
+  </div>`;
+  meals.forEach(m => {
+    const d = m['Ngày'] || '', st = m['Trạng thái'] || 'Chưa nấu';
+    const frz = m['Bảo quản']==='Cấp đông';
+    const over = Number(m['Chi phí/bữa (ước tính)']) > bmax;
+    h += `<div class="card">
+      <div class="meal-top"><span class="day">${DAYNAME[m['Thứ']]||m['Thứ']} · ${d.slice(8,10)}/${d.slice(5,7)}</span></div>
+      <div class="dish" data-edit="${esc(m.ID)}" title="Chạm để đổi món">${esc(m['Món chính'])}</div>
+      <div class="side">${esc(m['Ăn kèm'])}</div>
+      <div class="tags">
+        <span class="tag kcal">🔥 ${Number(m['Calo (kcal)']||0).toLocaleString('vi-VN')} kcal</span>
+        <span class="tag ${over?'over':''}">💰 ${k(m['Chi phí/bữa (ước tính)'])}</span>
+        <span class="tag ${frz?'frz':'cold'}">${frz?'❄️ Cấp đông':'🧊 Ngăn mát'}</span>
+      </div>
+      <div class="ingr">${esc(m['Nguyên liệu chính'])}</div>
+      ${m['Ghi chú']?`<div class="note">⚠︎ ${esc(m['Ghi chú'])}</div>`:''}
+      <div class="seg" data-meal="${esc(m.ID)}">
+        ${['Chưa nấu','Đã nấu','Đã ăn','Bỏ qua'].map(s=>`<button data-st="${s}" class="${s===st?'on':''} ${s==='Đã ăn'?'done':''}">${s}</button>`).join('')}
+      </div>
+    </div>`;
+  });
+  h += `<div class="small" style="text-align:center;margin-top:8px">Chạm vào tên món để đổi món khác (calo & chi phí giữ nguyên, sửa trong Sheet nếu cần).</div>`;
+  return h;
+}
+
+function viewShop(){
+  const items = S.data.shopping.filter(s => weekOf(s)===S.week);
+  const est = items.reduce((a,s)=>a+Number(s['Thành tiền dự tính']||0),0);
+  const act = items.reduce((a,s)=>a+(s['Đã mua'] ? (Number(s['Giá thực tế'])||Number(s['Thành tiền dự tính'])||0) : 0),0);
+  const done = items.filter(s => s['Đã mua']===true || s['Đã mua']==='TRUE').length;
+  const pm = {}; S.data.prices.forEach(p => pm[p.ID]=p);
+  let h = weekChips();
+  h += `<div class="summary">
+    <div class="stat"><div class="k">Dự tính</div><div class="v">${k(est)}</div><div class="h">${items.length} món</div></div>
+    <div class="stat"><div class="k">Đã chi</div><div class="v">${k(act)}</div><div class="h">theo giá thực tế</div></div>
+    <div class="stat"><div class="k">Đã mua</div><div class="v">${done}/${items.length}</div><div class="h">tại ${esc(setting('store')||'MM')}</div></div>
+  </div><div class="card list">`;
+  items.forEach(s => {
+    const p = pm[s['Mã giá']] || {}; const b = s['Đã mua']===true || s['Đã mua']==='TRUE';
+    const q = Number(s['Số lượng (đơn vị mua)']);
+    h += `<div class="row ${b?'bought':''}">
+      <input type="checkbox" class="chk" data-buy="${esc(s.ID)}" ${b?'checked':''} aria-label="Đã mua">
+      <div><div class="name">${esc(s['Mặt hàng'])}</div>
+        <div class="meta">${q} × ${esc(p['Quy cách']||'')}${s['Ghi chú']?' · '+esc(s['Ghi chú']):''}</div></div>
+      <div class="money">${fmt(s['Thành tiền dự tính'])}
+        <div><input inputmode="numeric" placeholder="giá thực tế" data-act="${esc(s.ID)}" value="${s['Giá thực tế']===''||s['Giá thực tế']==null?'':esc(s['Giá thực tế'])}"></div></div>
+    </div>`;
+  });
+  h += `</div>
+  <div class="card"><b>Thêm món vào tuần ${S.week}</b>
+    <div class="add"><select id="addSel">${S.data.prices.map(p=>`<option value="${esc(p.ID)}">${esc(p['Mặt hàng'])} – ${k(p['Giá (VND)'])}</option>`).join('')}</select>
+    <input id="addQty" type="number" min="0.1" step="0.1" value="1"><button class="btn" id="addBtn">Thêm</button></div></div>
+  <div class="small">Món "dùng cả tháng" chỉ cần mua ở tuần 1. Gạo, dầu ăn, nước mắm coi như có sẵn.</div>`;
+  return h;
+}
+
+function viewPrices(){
+  let h = `<div class="small" style="margin:0 2px 10px">Giá <span class="badge">MM</span> lấy từ MM Mega Market online (An Phú, 30/11/2026); <span class="badge est">Ước tính</span> cần kiểm tra lại tại siêu thị. Sửa giá ở đây → danh sách đi chợ tự cập nhật.</div><div class="card list">`;
+  S.data.prices.forEach(p => {
+    const mm = String(p['Nguồn']||'').startsWith('MM');
+    h += `<div class="prow"><div><div class="name">${esc(p['Mặt hàng'])}<span class="badge ${mm?'':'est'}">${mm?'MM':'Ước tính'}</span></div>
+      <div class="meta small">${esc(p['Quy cách'])}</div></div>
+      <input inputmode="numeric" data-price="${esc(p.ID)}" value="${Number(p['Giá (VND)'])||0}"></div>`;
+  });
+  return h + '</div>';
+}
+
+function viewStats(){
+  const weeks = [...new Set(S.data.menu.map(weekOf))].sort((a,b)=>a-b);
+  const meals = S.data.menu;
+  const est = S.data.shopping.reduce((a,s)=>a+Number(s['Thành tiền dự tính']||0),0);
+  const act = S.data.shopping.reduce((a,s)=>a+((s['Đã mua']===true||s['Đã mua']==='TRUE') ? (Number(s['Giá thực tế'])||Number(s['Thành tiền dự tính'])||0) : 0),0);
+  const portion = meals.reduce((a,m)=>a+Number(m['Chi phí/bữa (ước tính)']||0),0)/(meals.length||1);
+  const kcal = meals.reduce((a,m)=>a+Number(m['Calo (kcal)']||0),0)/(meals.length||1);
+  const eaten = meals.filter(m=>m['Trạng thái']==='Đã ăn');
+  const kEaten = eaten.reduce((a,m)=>a+Number(m['Calo (kcal)']||0),0);
+  const max = Math.max(1,...weeks.map(w=>S.data.shopping.filter(s=>weekOf(s)===w).reduce((a,s)=>a+Number(s['Thành tiền dự tính']||0),0)));
+  let h = `<div class="summary">
+    <div class="stat"><div class="k">Đi chợ cả tháng</div><div class="v">${k(est)}</div><div class="h">dự tính · ${k(est/(meals.length||1))}/bữa</div></div>
+    <div class="stat"><div class="k">Chi phí khẩu phần</div><div class="v">${k(portion)}</div><div class="h">TB/bữa (ngân sách ${k(setting('budget_min'))}–${k(setting('budget_max'))})</div></div>
+    <div class="stat"><div class="k">Calo TB/bữa</div><div class="v">${Math.round(kcal)}</div><div class="h">mục tiêu ${setting('kcal_lunch')} kcal</div></div>
+  </div>
+  <div class="card"><b>Tiền đi chợ theo tuần</b>
+    <div class="legend" style="margin-top:6px"><span><i style="background:#e8b89c"></i>Dự tính</span><span><i style="background:var(--accent)"></i>Đã chi</span></div>
+    <div class="bars">${weeks.map(w=>{
+      const e = S.data.shopping.filter(s=>weekOf(s)===w).reduce((a,s)=>a+Number(s['Thành tiền dự tính']||0),0);
+      const a = S.data.shopping.filter(s=>weekOf(s)===w).reduce((x,s)=>x+((s['Đã mua']===true||s['Đã mua']==='TRUE')?(Number(s['Giá thực tế'])||Number(s['Thành tiền dự tính'])||0):0),0);
+      return `<div class="b"><span>Tuần ${w}</span><div class="track"><div class="fill" style="width:${e/max*100}%"></div><div class="fill act" style="width:${Math.min(100,a/max*100)}%"></div></div><span class="money">${k(e)}${a?' / '+k(a):''}</span></div>`;
+    }).join('')}</div>
+    <div class="small">Tuần 1 cao vì mua đồ dùng cả tháng (cà ri, phô mai, dầu hào, nui, bông cải đông lạnh). Đã chi thực tế: <b>${fmt(act)}</b>.</div>
+  </div>
+  <div class="card"><b>Tiến độ ăn uống</b>
+    <div style="margin-top:6px">Đã ăn <b>${eaten.length}/${meals.length}</b> bữa · nạp <b>${kEaten.toLocaleString('vi-VN')} kcal</b> từ bữa trưa.</div>
+  </div>
+  <div class="card tips"><b>Gợi ý tăng cân lành mạnh</b>
+    <ul>
+      <li>Bữa trưa chỉ là ~40% năng lượng. Mục tiêu cả ngày khoảng <b>${Number(setting('kcal_day')||2200).toLocaleString('vi-VN')} kcal</b>, nên thêm 1–2 bữa phụ.</li>
+      <li>Bữa phụ chiều (~300 kcal): 1 hộp sữa + 1 nắm hạt, hoặc sữa chua + chuối, hoặc bánh mì phô mai.</li>
+      <li>Ăn không hết: chia hộp cơm thành 2 lần (11h30 và 15h) thay vì cố ăn 1 lần.</li>
+      <li>Muốn thêm calo mà không thêm thể tích: thêm 1 thìa dầu/bơ, 1 lát phô mai, hoặc trứng vào món.</li>
+      <li>Cân mỗi tuần cùng giờ; tăng 0,25–0,5 kg/tuần là hợp lý. Nếu 1–2 tháng không tăng, nên đi khám.</li>
+    </ul>
+  </div>`;
+  return h;
+}
+
+function render(keepScroll){
+  const y = window.scrollY;
+  const v = document.getElementById('view');
+  v.innerHTML = S.tab==='menu'?viewMenu():S.tab==='shop'?viewShop():S.tab==='prices'?viewPrices():viewStats();
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab===S.tab));
+  setConn(S.live?'Đã kết nối':'Demo');
+  if (keepScroll) window.scrollTo(0,y);
+}
+function setConn(t){ const c=document.getElementById('conn'); c.textContent=t; c.classList.toggle('ok', t==='Đã kết nối'); }
+
+/* ---------- Events ---------- */
+document.querySelector('nav.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]'); if (!b) return;
+  S.tab = b.dataset.tab; render(); window.scrollTo(0,0);
+});
+document.getElementById('view').addEventListener('click', e => {
+  const w = e.target.closest('[data-week]'); if (w){ S.week = Number(w.dataset.week); render(true); return; }
+  const st = e.target.closest('.seg button'); if (st){ update('menu', st.parentElement.dataset.meal, 'Trạng thái', st.dataset.st); return; }
+  const ed = e.target.closest('[data-edit]'); if (ed){
+    const m = S.data.menu.find(x => x.ID===ed.dataset.edit);
+    const v = prompt('Đổi món (ví dụ khi không thích món này):', m['Món chính']);
+    if (v && v.trim() && v.trim()!==m['Món chính']) update('menu', m.ID, 'Món chính', v.trim());
+    return;
+  }
+  if (e.target.id==='addBtn'){ addItem(S.week, document.getElementById('addSel').value, Number(document.getElementById('addQty').value)||1); }
+});
+document.getElementById('view').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.buy) update('shopping', t.dataset.buy, 'Đã mua', t.checked);
+  else if (t.dataset.act){ const n = t.value.replace(/[^\d]/g,''); update('shopping', t.dataset.act, 'Giá thực tế', n===''?'':Number(n)); }
+  else if (t.dataset.price){ const n = Number(t.value.replace(/[^\d]/g,''))||0; update('prices', t.dataset.price, 'Giá (VND)', n); }
+});
+
+const dlg = document.getElementById('settings');
+document.getElementById('openSettings').onclick = () => {
+  document.getElementById('url').value = S.url; document.getElementById('token').value = S.token;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+};
+document.getElementById('saveSettings').onclick = () => {
+  S.url = document.getElementById('url').value.trim(); S.token = document.getElementById('token').value.trim();
+  store.set('mp_url', S.url); store.set('mp_token', S.token); load();
+};
+document.getElementById('useDemo').onclick = () => {
+  S.url=''; S.token=''; store.del('mp_url'); store.del('mp_token'); load();
+};
+
+/* Chọn tuần hiện tại nếu đang trong tháng */
+(function pickWeek(){
+  const today = new Date().toISOString().slice(0,10);
+  const m = SEED.menu.filter(x => x['Ngày'] <= today).sort((a,b)=>a['Ngày']<b['Ngày']?1:-1)[0];
+  if (m) S.week = Number(m['Tuần']);
+})();
+load();
+</script>
+</body>
+</html>
