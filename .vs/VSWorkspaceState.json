@@ -1,11 +1,14 @@
 {
   "ExpandedNodes": [
     "",
+    "\\meal-plan",
+    "\\meal-plan\\apps-script",
     "\\tho",
     "\\tho\\apps-script",
     "\\tho\\css",
     "\\tho\\js",
     "\\tools"
   ],
+  "SelectedNode": "\\meal-plan\\index.html",
   "PreviewInSolutionExplorer": false
 }
