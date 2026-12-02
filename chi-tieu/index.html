@@ -199,10 +199,10 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:#f3eee6;border-ra
   </div>
   <div class="acts" style="justify-content:flex-start"><button type="button" class="btn ghost" id="fxAdd">+ Thêm khoản cố định</button></div>
   <label>Dữ liệu</label>
-  <div class="small">Dữ liệu lưu trên trình duyệt này. Dùng máy khác: Xuất ở đây → Nhập ở máy kia.</div>
+  <div class="small">Dữ liệu lưu trên trình duyệt này. <b>Nhập file</b>: file nhập từ Claude (cộng thêm, bỏ trùng) hoặc file sao lưu (thay thế toàn bộ).</div>
   <div class="acts" style="justify-content:flex-start">
     <button type="button" class="btn" id="btnExport">Xuất sao lưu</button>
-    <button type="button" class="btn ghost" id="btnImport">Nhập sao lưu</button>
+    <button type="button" class="btn ghost" id="btnImport">Nhập file</button>
     <button type="button" class="btn danger" id="btnReset">Xoá hết</button>
     <input type="file" id="fileImport" accept=".json,application/json" hidden>
   </div>
@@ -284,7 +284,8 @@ function mealPlanTx(){
   // Tiền đi chợ đã tick "Đã mua" ở trang Meal plan (cùng tên miền)
   try {
     const list = JSON.parse(store.get(MP_KEY) || '[]');
-    return list.map(x => ({id:'mp-'+x.id, type:'chi', amount:Number(x.amount)||0, cat:'dicho', note:x.item, date:x.date, auto:true}));
+    const realDays = new Set(DB.tx.filter(t => t.cat === 'dicho' && t.type === 'chi').map(t => t.date));
+    return list.filter(x => !realDays.has(x.date)).map(x => ({id:'mp-'+x.id, type:'chi', amount:Number(x.amount)||0, cat:'dicho', note:x.item, date:x.date, auto:true}));
   } catch(e){ return []; }
 }
 
@@ -515,8 +516,21 @@ document.getElementById('btnExport').onclick = () => {
 };
 document.getElementById('btnImport').onclick = () => document.getElementById('fileImport').click();
 document.getElementById('fileImport').onchange = e => { const f = e.target.files[0]; if (!f) return; const fr = new FileReader();
-  fr.onload = () => { try { const j = JSON.parse(fr.result); if (!j.data || !Array.isArray(j.data.tx)) throw 0;
-    DB = Object.assign({tx:[], budgets:{}, fixed:[], fixedDone:{}}, j.data); save(); render(); paintFixed(); toast('Đã nhập ' + DB.tx.length + ' khoản'); }
+  fr.onload = () => { try { const j = JSON.parse(fr.result);
+    if (j.app === 'chi-tieu-import' && Array.isArray(j.tx)){
+      // File nhập thêm: cộng vào, bỏ qua khoản đã có (cùng mã hoặc cùng ngày + số tiền + ghi chú)
+      const key = t => [t.date, t.type, t.amount, (t.note||'').toLowerCase()].join('|');
+      const have = new Set(DB.tx.map(t => t.id)), haveK = new Set(DB.tx.map(key));
+      const add = j.tx.filter(t => t && t.amount && t.date && (t.id ? !have.has(t.id) : !haveK.has(key(t))))
+        .map(t => ({ id: t.id || ('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), ts: Date.now(), type: t.type==='thu'?'thu':'chi',
+                     amount: Math.round(Number(t.amount)), cat: CAT[t.cat] ? t.cat : (t.type==='thu'?'thukhac':'khac'), note: t.note||'', date: t.date }));
+      DB.tx.push(...add); save(); if (add[0]) S.month = ym(add[0].date); render(); paintFixed();
+      toast(`Đã thêm ${add.length} khoản` + (j.tx.length - add.length ? `, bỏ qua ${j.tx.length - add.length} khoản trùng` : ''));
+      return;
+    }
+    if (!j.data || !Array.isArray(j.data.tx)) throw 0;
+    if (!confirm('File sao lưu sẽ THAY THẾ toàn bộ dữ liệu hiện tại. Tiếp tục?')) return;
+    DB = Object.assign({tx:[], budgets:{}, fixed:[], fixedDone:{}}, j.data); save(); render(); paintFixed(); toast('Đã khôi phục ' + DB.tx.length + ' khoản'); }
     catch(err){ toast('File không hợp lệ'); } };
   fr.readAsText(f); e.target.value=''; };
 document.getElementById('btnReset').onclick = () => { if (confirm('Xoá toàn bộ thu chi, ngân sách và khoản cố định? Không hoàn tác được.')){
@@ -526,9 +540,9 @@ document.getElementById('btnReset').onclick = () => { if (confirm('Xoá toàn b�
 const BILL = (() => {
   const strip = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toUpperCase();
   const STORES = [
-    ['dicho', /MEGA ?MARKET|\bMM\b|BACH HOA XANH|WIN ?MART|CO\.?OP|COOPMART|LOTTE MART|AEON|\bGO!|BIG ?C|EMART|KINGFOOD|SATRA|FAMILYMART|CIRCLE ?K|MINISTOP|7-?ELEVEN|SIEU THI|CHO /],
-    ['anngoai', /HIGHLANDS|PHUC LONG|STARBUCKS|COFFEE|CAFE|CA PHE|KATINAT|TRA SUA|GONG CHA|TOCOTOCO|KFC|LOTTERIA|JOLLIBEE|MCDONALD|PIZZA|BURGER|NHA HANG|QUAN |RESTAURANT|BUN |PHO |COM TAM|LAU |NUONG|BAKERY|BANH/],
-    ['dilai', /GRAB|\bBE\b|XANH SM|GOJEK|PETROLIMEX|XANG|DAU KHI|GUI XE|PARKING|TAXI|VIETJET|VIETNAM AIRLINES|BAMBOO/],
+    ['dicho', /MEGA ?MARKET|\bMM\b|BACH HOA XANH|WIN ?MART|CO\.?OP|COOPMART|LOTTE MART|AEON|\bGO!|BIG ?C|EMART|KINGFOOD|SATRA|SIEU THI|CHO /],
+    ['anngoai', /FAMILYMART|FAMILY MART|CIRCLE ?K|MINISTOP|7-?ELEVEN|GS ?25|BAEMIN|SHOPEEFOOD|HIGHLANDS|PHUC LONG|STARBUCKS|COFFEE|CAFE|CA PHE|KATINAT|TRA SUA|GONG CHA|TOCOTOCO|KFC|LOTTERIA|JOLLIBEE|MCDONALD|PIZZA|BURGER|NHA HANG|QUAN |RESTAURANT|BUN |PHO |COM TAM|LAU |NUONG|BAKERY|BANH/],
+    ['dilai', /GRAB|\bBE\b|XANH SM|GREEN ?SM|VINFAST|GOJEK|PETROLIMEX|XANG|DAU KHI|GUI XE|PARKING|TAXI|VIETJET|VIETNAM AIRLINES|BAMBOO/],
     ['suckhoe', /PHARMACITY|LONG CHAU|AN KHANG|NHA THUOC|PHONG KHAM|BENH VIEN|HOSPITAL|CLINIC|DUOC/],
     ['dien', /EVN|DIEN LUC|CAP NUOC|NUOC SACH|VNPT|VIETTEL|FPT TELECOM|MOBIFONE|VINAPHONE|INTERNET/],
     ['muasam', /UNIQLO|SHOPEE|LAZADA|TIKI|THE GIOI DI DONG|DIEN MAY XANH|CELLPHONES|FPT SHOP|IKEA|ZARA|H&M|MUJI|DAISO|MINISO|WATSONS|GUARDIAN|HASAKI/],
@@ -562,6 +576,39 @@ const BILL = (() => {
     return null;
   }
   function guessCat(t){ const u = strip(t); for (const [c, re] of STORES) if (re.test(u)) return c; return null; }
+
+
+  // Lịch sử ví (MoMo, ZaloPay, ngân hàng): nhiều giao dịch "tên … ±số tiền … HH:MM - DD/MM"
+  function wallet(text){
+    const lines = String(text||'').split(/\r?\n/).map(l => l.replace(/\s+/g,' ').trim()).filter(Boolean);
+    const TIME = /(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/;
+    const hits = lines.filter(l => TIME.test(l)).length;
+    if (hits < 2) return null;
+    let year = (String(text).match(/TH[AÁ]NG\s*\d{1,2}\s*\/\s*(\d{4})/i) || [])[1];
+    year = Number(year) || Number(new Date().toISOString().slice(0,4));
+    const out = []; let buf = [];
+    for (const l of lines){
+      const u = strip(l);
+      if (/^THANG\s*\d{1,2}\s*\/\s*\d{4}$/.test(u) || /SO DU/.test(u) && !/[+\-−]\s*\d/.test(l)) { if (!/SO DU/.test(u)) buf = []; continue; }
+      const m = l.match(TIME);
+      if (!m){ buf.push(l); continue; }
+      const before = l.slice(0, m.index).trim(); if (before) buf.push(before);
+      const body = buf.join(' '); buf = [];
+      const mm = body.match(/([+\-−–])?\s*(\d{1,3}(?:[.,]\d{3})+|\d{4,9})\s*(?:đ|d|vnd|VND)?/g);
+      if (!mm) continue;
+      const last = mm[mm.length - 1];
+      const amount = Number(last.replace(/[^\d]/g,'')); if (!amount) continue;
+      let title = body.replace(last, ' ').replace(/S[ốo] d[ưu] v[íi].*$/i,'').replace(/\*+/g,'').replace(/\s+/g,' ').trim();
+      const ut = strip(title);
+      const isIn = /^\s*\+/.test(last) || /^NHAN |NHAN TIEN|HOAN TIEN|NAP TIEN TU|CASHBACK|LUONG/.test(ut);
+      title = title.replace(/^Thanh to[aá]n\s+/i, '').replace(/^Chuy[eể]n (ti[eề]n )?(đ|d)[eế]n\s+/i, 'Chuyển cho ').trim();
+      const [_, hh, mi, d, mo, y] = m;
+      const date = `${y ? (y.length === 2 ? 2000 + Number(y) : y) : year}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const cat = isIn ? 'thukhac' : (guessCat(title) || 'khac');
+      out.push({ name: title || (isIn ? 'Nhận tiền' : 'Thanh toán'), amount, type: isIn ? 'thu' : 'chi', date, time: `${hh.padStart(2,'0')}:${mi}`, cat });
+    }
+    return out.length >= 2 ? out : null;
+  }
 
   function parse(text){
     const lines = String(text||'').split(/\r?\n/).map(l => l.replace(/\s+/g,' ').trim()).filter(Boolean);
@@ -611,7 +658,7 @@ const BILL = (() => {
     const sum = items.reduce((a, x) => a + x.amount, 0);
     return { store, date: date(text), total, items, sum, cat: guessCat(text), lines };
   }
-  return { parse, guessCat };
+  return { parse, guessCat, wallet };
 })();
 
 /* ---------- Quét bill (Tesseract.js, chạy ngay trên máy) ---------- */
