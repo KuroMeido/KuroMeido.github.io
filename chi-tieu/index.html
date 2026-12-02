@@ -119,6 +119,25 @@ dialog::backdrop{background:rgba(40,30,15,.4)}
 .tip{background:var(--olive-soft);color:var(--olive-d);border-radius:8px;padding:9px 11px;font-size:13px;margin-bottom:12px}
 .alert{background:var(--terra-soft);color:var(--red);border-radius:8px;padding:9px 11px;font-size:13px;margin-bottom:12px}
 @media (max-width:400px){.bars .b{grid-template-columns:96px 1fr 66px}.stat .v{font-size:18px}}
+
+.fab2{position:fixed;right:max(24px,calc(50% - 356px));bottom:154px;z-index:7;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--olive);font-size:20px;box-shadow:var(--shadow);cursor:pointer}
+.scanbtn{border:1px dashed var(--terra);background:var(--terra-soft);color:var(--terra);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;float:right;margin-top:-34px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.pick label.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;margin:0;letter-spacing:0;text-transform:none;font-size:14px;color:#fff}
+.pick label.btn.ghost{color:var(--olive)}
+.preview{max-height:220px;width:100%;object-fit:contain;border-radius:8px;background:#efe9dd;margin:6px 0;display:none}
+.prog{height:8px;background:#efe9dd;border-radius:99px;overflow:hidden;margin:8px 0 4px;display:none}
+.prog div{height:100%;width:0;background:var(--terra);transition:width .2s}
+.it{display:grid;grid-template-columns:22px 1fr 96px;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.it input[type=text]{border:1px solid var(--line);border-radius:6px;padding:6px 7px;background:#fff;width:100%;font-size:13px}
+.it select{grid-column:2/4;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;font-size:12px}
+.it.off{opacity:.45}
+.mode{display:flex;gap:6px;margin:10px 0}
+.mode button{flex:1;border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+.mode button.on{background:var(--olive);border-color:var(--olive);color:#fff;font-weight:600}
+.diff{font-size:12px;margin-top:6px}
+details.raw summary{cursor:pointer;font-size:12px;color:var(--muted);margin-top:10px}
+details.raw pre{white-space:pre-wrap;font-size:11px;background:#f3eee6;border-radius:6px;padding:8px;max-height:200px;overflow:auto}
 </style>
 </head>
 <body>
@@ -131,6 +150,7 @@ dialog::backdrop{background:rgba(40,30,15,.4)}
 
 <main id="view"></main>
 
+<button class="fab2" id="fabScan" aria-label="Quét bill">📷</button>
 <button class="fab" id="fab" aria-label="Thêm khoản">+</button>
 
 <nav class="tabs"><div class="in">
@@ -143,6 +163,7 @@ dialog::backdrop{background:rgba(40,30,15,.4)}
 <dialog id="dlgTx"><form class="dlg" method="dialog" id="txForm">
   <h2 id="txTitle">Thêm khoản</h2>
   <div class="seg"><button type="button" data-type="chi" class="out">Chi</button><button type="button" data-type="thu" class="in">Thu</button></div>
+  <button type="button" class="scanbtn" id="txScan">📷 Quét bill</button>
   <input class="amount" id="txAmount" inputmode="decimal" placeholder="0 đ" autocomplete="off">
   <div class="quick" id="quick"></div>
   <div class="cats" id="txCats"></div>
@@ -186,6 +207,40 @@ dialog::backdrop{background:rgba(40,30,15,.4)}
     <input type="file" id="fileImport" accept=".json,application/json" hidden>
   </div>
   <div class="acts"><button class="btn ghost" value="close">Đóng</button></div>
+</form></dialog>
+
+
+<!-- Quét bill -->
+<dialog id="dlgScan"><form class="dlg" method="dialog" onsubmit="return false">
+  <h2>Quét bill</h2>
+  <div id="scanStep1">
+    <div class="small">Chụp thẳng, đủ sáng, bill trải phẳng và lấp đầy khung hình. Lần đầu sẽ tải bộ đọc tiếng Việt (~10MB), các lần sau nhanh hơn.</div>
+    <div class="pick">
+      <label class="btn terra">📷 Chụp ảnh<input type="file" accept="image/*" capture="environment" id="scanCam" hidden></label>
+      <label class="btn ghost">🖼️ Chọn ảnh<input type="file" accept="image/*" id="scanFile" hidden></label>
+    </div>
+    <img class="preview" id="scanImg" alt="Ảnh bill">
+    <div class="prog" id="scanProg"><div></div></div>
+    <div class="small" id="scanStatus"></div>
+  </div>
+  <div id="scanStep2" hidden>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <div style="grid-column:1/-1"><label>Cửa hàng</label><input type="text" id="bStore"></div>
+      <div><label>Ngày</label><input type="date" id="bDate"></div>
+      <div><label>Tổng bill</label><input type="text" id="bTotal" inputmode="decimal"></div>
+      <div style="grid-column:1/-1"><label>Mục chi</label><select id="bCat"></select></div>
+    </div>
+    <div class="mode"><button type="button" data-mode="one" class="on">Lưu 1 khoản (tổng bill)</button><button type="button" data-mode="split">Tách từng món</button></div>
+    <label>Các món đọc được <span class="small" style="text-transform:none;letter-spacing:0" id="bCount"></span></label>
+    <div id="bItems"></div>
+    <div class="diff" id="bDiff"></div>
+    <details class="raw"><summary>Xem chữ đọc được từ ảnh</summary><pre id="bRaw"></pre></details>
+  </div>
+  <div class="acts">
+    <button type="button" class="btn ghost" id="scanCancel">Huỷ</button>
+    <button type="button" class="btn ghost" id="scanRetry" hidden>Chụp lại</button>
+    <button type="button" class="btn terra" id="scanSave" hidden>Lưu</button>
+  </div>
 </form></dialog>
 
 <div id="toast"></div>
@@ -466,6 +521,209 @@ document.getElementById('fileImport').onchange = e => { const f = e.target.files
   fr.readAsText(f); e.target.value=''; };
 document.getElementById('btnReset').onclick = () => { if (confirm('Xoá toàn bộ thu chi, ngân sách và khoản cố định? Không hoàn tác được.')){
   DB = {tx:[], budgets:{}, fixed:[], fixedDone:{}}; save(); paintFixed(); render(); toast('Đã xoá'); } };
+
+/* ---------- Đọc bill: phân tích chữ OCR ---------- */
+const BILL = (() => {
+  const strip = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toUpperCase();
+  const STORES = [
+    ['dicho', /MEGA ?MARKET|\bMM\b|BACH HOA XANH|WIN ?MART|CO\.?OP|COOPMART|LOTTE MART|AEON|\bGO!|BIG ?C|EMART|KINGFOOD|SATRA|FAMILYMART|CIRCLE ?K|MINISTOP|7-?ELEVEN|SIEU THI|CHO /],
+    ['anngoai', /HIGHLANDS|PHUC LONG|STARBUCKS|COFFEE|CAFE|CA PHE|KATINAT|TRA SUA|GONG CHA|TOCOTOCO|KFC|LOTTERIA|JOLLIBEE|MCDONALD|PIZZA|BURGER|NHA HANG|QUAN |RESTAURANT|BUN |PHO |COM TAM|LAU |NUONG|BAKERY|BANH/],
+    ['dilai', /GRAB|\bBE\b|XANH SM|GOJEK|PETROLIMEX|XANG|DAU KHI|GUI XE|PARKING|TAXI|VIETJET|VIETNAM AIRLINES|BAMBOO/],
+    ['suckhoe', /PHARMACITY|LONG CHAU|AN KHANG|NHA THUOC|PHONG KHAM|BENH VIEN|HOSPITAL|CLINIC|DUOC/],
+    ['dien', /EVN|DIEN LUC|CAP NUOC|NUOC SACH|VNPT|VIETTEL|FPT TELECOM|MOBIFONE|VINAPHONE|INTERNET/],
+    ['muasam', /UNIQLO|SHOPEE|LAZADA|TIKI|THE GIOI DI DONG|DIEN MAY XANH|CELLPHONES|FPT SHOP|IKEA|ZARA|H&M|MUJI|DAISO|MINISO|WATSONS|GUARDIAN|HASAKI/],
+    ['giaitri', /CGV|CINEMA|GALAXY|BHD|KARAOKE|GAME|STEAM|NETFLIX|SPOTIFY|GUNDAM|GUNPLA|HOBBY|BANDAI/],
+    ['hoctap', /FAHASA|PHUONG NAM|NHA SACH|BOOK|UDEMY|COURSERA/],
+  ];
+  const SKIP = /TONG|CONG|THANH TOAN|TOTAL|SUBTOTAL|VAT|THUE|KHACH|TIEN MAT|CASH|TIEN THUA|TRA LAI|THOI LAI|CHANGE|THE |CARD|VISA|MASTER|MOMO|ZALOPAY|VNPAY|QR|SO LUONG|\bSL\b|DON GIA|D\.?GIA|HOTLINE|DIEN THOAI|\bDT\b|\bTEL\b|MST|MA SO|SO HD|HOA DON|INVOICE|NGAY|GIO|THU NGAN|CASHIER|QUAY|POS|DIA CHI|ADDRESS|CAM ON|THANK|DIEM|POINT|BARCODE|MA VACH|SO CT|CHUNG TU/;
+  const DISC = /GIAM GIA|CHIET KHAU|\bCK\b|KHUYEN MAI|\bKM\b|DISCOUNT|VOUCHER|COUPON/;
+  const TOTAL_STRONG = /TONG CONG|TONG TIEN|TONG THANH TOAN|THANH TOAN|TONG ?CONG|TOTAL|PHAI TRA|CAN THANH TOAN|SO TIEN TT|TONG HOA DON/;
+  const TOTAL_WEAK = /TONG|CONG|AMOUNT/;
+  const NOT_TOTAL = /KHACH DUA|KHACH TRA|TIEN KHACH|TIEN THUA|TRA LAI|THOI|CHANGE|TIEN MAT|CASH|TONG SL|TONG SO LUONG|SO LUONG|TONG MAT HANG|SO MON/;
+  const MONEY = /(\d{1,3}(?:[.,\s]\d{3})+(?:[.,]\d{1,2})?|\d{4,9})(?!\d)/g;
+
+  function money(str){
+    const out = []; let m; MONEY.lastIndex = 0;
+    while ((m = MONEY.exec(str))){
+      let s = m[1].replace(/\s/g,'');
+      s = s.replace(/[.,]\d{1,2}$/, x => /[.,]\d{3}$/.test(s) ? x : '');   // bỏ phần lẻ ,00
+      const n = Number(s.replace(/[.,]/g,''));
+      if (n >= 500 && n < 1e9) out.push(n);
+    }
+    return out;
+  }
+  function date(text){
+    const re = /(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/g; let m;
+    while ((m = re.exec(text))){
+      let [_, d, mo, y] = m; d = +d; mo = +mo; y = +y; if (y < 100) y += 2000;
+      if (d>=1 && d<=31 && mo>=1 && mo<=12 && y>=2015 && y<=2100)
+        return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    }
+    return null;
+  }
+  function guessCat(t){ const u = strip(t); for (const [c, re] of STORES) if (re.test(u)) return c; return null; }
+
+  function parse(text){
+    const lines = String(text||'').split(/\r?\n/).map(l => l.replace(/\s+/g,' ').trim()).filter(Boolean);
+    const U = lines.map(strip);
+    // cửa hàng: dòng đầu tiên có chữ, không phải địa chỉ/số
+    let store = '';
+    for (let i = 0; i < Math.min(6, lines.length); i++){
+      const l = lines[i], u = U[i];
+      if (/[A-Za-zÀ-ỹ]{3,}/.test(l) && !/DIA CHI|DC:|DT:|DIEN THOAI|MST|HOTLINE|\d{6,}/.test(u)){ store = l.replace(/[^\p{L}\p{N}&'.\- ]/gu,'').trim(); break; }
+    }
+    // tổng tiền
+    let total = 0, totalLine = -1;
+    for (const re of [TOTAL_STRONG, TOTAL_WEAK]){
+      for (let i = lines.length - 1; i >= 0; i--){
+        if (re.test(U[i]) && !NOT_TOTAL.test(U[i])){
+          let ms = money(lines[i]);
+          if (!ms.length && lines[i+1]) ms = money(lines[i+1]);
+          if (ms.length){ const v = Math.max(...ms); if (v > total){ total = v; totalLine = i; } }
+        }
+      }
+      if (total) break;
+    }
+    // món hàng
+    const items = [];
+    for (let i = 0; i < lines.length; i++){
+      if (totalLine >= 0 && i >= totalLine) break;
+      const l = lines[i], u = U[i];
+      const ms = money(l); if (!ms.length) continue;
+      const isDisc = DISC.test(u);
+      if (!isDisc && SKIP.test(u)) continue;
+      let name = l.replace(MONEY, ' ').replace(/\b\d+([.,]\d+)?\s*(x|X|kg|KG|g|G|ml|l|L)?\b/g,' ').replace(/[@*xX]\s*$/,'').replace(/[|:=_]+/g,' ').replace(/\s+/g,' ').trim().replace(/[\-–,.;:]+$/,'').trim();
+      // tên nằm ở dòng trên (bill MM: tên 1 dòng, SL x giá = tiền ở dòng dưới)
+      if (name.replace(/[^\p{L}]/gu,'').length < 2 && i > 0){
+        const prev = lines[i-1];
+        if (!money(prev).length && !SKIP.test(U[i-1])) name = prev.replace(/^\d+\s*/, '').trim();
+      }
+      if (name.replace(/[^\p{L}]/gu,'').length < 2) continue;
+      const amount = ms[ms.length - 1];
+      items.push({ name: name.slice(0, 60), amount: isDisc ? -amount : amount });
+    }
+    // nếu không thấy dòng tổng: lấy tổng các món hoặc số lớn nhất
+    if (!total){
+      const sum = items.reduce((a, x) => a + x.amount, 0);
+      const allMoney = lines.filter((_, i) => !NOT_TOTAL.test(U[i])).flatMap(money);
+      total = sum > 0 ? sum : (allMoney.length ? Math.max(...allMoney) : 0);
+    }
+    const sum = items.reduce((a, x) => a + x.amount, 0);
+    return { store, date: date(text), total, items, sum, cat: guessCat(text), lines };
+  }
+  return { parse, guessCat };
+})();
+
+/* ---------- Quét bill (Tesseract.js, chạy ngay trên máy) ---------- */
+const dlgScan = document.getElementById('dlgScan');
+const SC = { items:[], mode:'one' };
+function loadScript(src){ return new Promise((ok, err) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => err(new Error('Không tải được thư viện đọc chữ (cần mạng)')); document.head.appendChild(s); }); }
+function setProg(p, msg){ const b = document.getElementById('scanProg'); b.style.display = 'block'; b.firstElementChild.style.width = Math.round(p*100) + '%'; if (msg) document.getElementById('scanStatus').textContent = msg; }
+function openScan(){
+  document.getElementById('scanStep1').hidden = false; document.getElementById('scanStep2').hidden = true;
+  document.getElementById('scanSave').hidden = true; document.getElementById('scanRetry').hidden = true;
+  document.getElementById('scanImg').style.display = 'none'; document.getElementById('scanProg').style.display = 'none';
+  document.getElementById('scanStatus').textContent = '';
+  if (dlgTx.open) dlgTx.close();
+  dlgScan.showModal ? dlgScan.showModal() : dlgScan.setAttribute('open','');
+}
+function prepImage(file){
+  return new Promise((ok, err) => {
+    const img = new Image(); img.onload = () => {
+      const maxW = 1800, sc = Math.min(1, maxW / img.width) * (img.width < 900 ? 2 : 1);
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+      const d = g.getImageData(0, 0, c.width, c.height), px = d.data;
+      let lo = 255, hi = 0; const gray = new Uint8ClampedArray(px.length/4);
+      for (let i = 0, j = 0; i < px.length; i += 4, j++){ const v = 0.299*px[i] + 0.587*px[i+1] + 0.114*px[i+2]; gray[j] = v; }
+      const sorted = Array.from(gray.filter((_, i) => i % 50 === 0)).sort((a,b)=>a-b);
+      lo = sorted[Math.floor(sorted.length*0.02)] || 0; hi = sorted[Math.floor(sorted.length*0.98)] || 255; const k = 255 / Math.max(1, hi - lo);
+      for (let i = 0, j = 0; i < px.length; i += 4, j++){ const v = Math.max(0, Math.min(255, (gray[j]-lo)*k)); px[i] = px[i+1] = px[i+2] = v; }
+      g.putImageData(d, 0, 0); URL.revokeObjectURL(img.src); ok(c);
+    };
+    img.onerror = () => err(new Error('Không mở được ảnh')); img.src = URL.createObjectURL(file);
+  });
+}
+async function runScan(file){
+  if (!file) return;
+  const pv = document.getElementById('scanImg'); pv.src = URL.createObjectURL(file); pv.style.display = 'block';
+  try {
+    setProg(0.02, 'Đang chuẩn bị ảnh…');
+    const canvas = await prepImage(file);
+    if (!window.Tesseract){ setProg(0.05, 'Đang tải bộ đọc chữ…'); await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'); }
+    const worker = await Tesseract.createWorker('vie', 1, { logger: m => {
+      if (m.status === 'recognizing text') setProg(0.3 + 0.7*m.progress, 'Đang đọc bill… ' + Math.round(m.progress*100) + '%');
+      else if (/load|initializ/.test(m.status)) setProg(0.05 + 0.25*(m.progress||0), 'Đang tải bộ đọc tiếng Việt' + (m.progress ? ' ' + Math.round(m.progress*100) + '%' : '…'));
+    }});
+    await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+    const { data } = await worker.recognize(canvas);
+    await worker.terminate();
+    setProg(1, 'Xong');
+    showReview(BILL.parse(data.text), data.text);
+  } catch(e){
+    document.getElementById('scanStatus').textContent = '⚠︎ ' + (e.message || e) + '. Thử lại hoặc nhập tay.';
+    document.getElementById('scanRetry').hidden = false;
+  }
+}
+function catOptions(type, sel){ return CATS[type].map(c => `<option value="${c.id}" ${c.id===sel?'selected':''}>${c.e} ${esc(c.name)}</option>`).join(''); }
+function showReview(r, raw){
+  SC.items = r.items.map(x => ({...x, on:true, cat: r.cat || 'khac'})); SC.mode = 'one';
+  document.getElementById('scanStep1').hidden = true; document.getElementById('scanStep2').hidden = false;
+  document.getElementById('scanSave').hidden = false; document.getElementById('scanRetry').hidden = false;
+  document.getElementById('bStore').value = r.store || '';
+  document.getElementById('bDate').value = r.date || today();
+  document.getElementById('bTotal').value = r.total ? r.total.toLocaleString('vi-VN') : '';
+  document.getElementById('bCat').innerHTML = catOptions('chi', r.cat || 'khac');
+  document.getElementById('bRaw').textContent = raw;
+  paintItems();
+  if (!r.total && !r.items.length) toast('Không đọc được số tiền – kiểm tra ảnh hoặc nhập tay');
+}
+function paintItems(){
+  document.querySelectorAll('#dlgScan .mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === SC.mode));
+  const split = SC.mode === 'split';
+  document.getElementById('bCount').textContent = SC.items.length ? `(${SC.items.length} dòng – bỏ tick dòng đọc sai)` : '(không tách được món, vẫn lưu được tổng)';
+  document.getElementById('bItems').innerHTML = SC.items.map((x, i) => `<div class="it ${x.on?'':'off'}">
+    <input type="checkbox" class="chk" data-i="${i}" data-f="on" ${x.on?'checked':''}>
+    <input type="text" data-i="${i}" data-f="name" value="${esc(x.name)}">
+    <input type="text" data-i="${i}" data-f="amount" inputmode="decimal" value="${x.amount.toLocaleString('vi-VN')}" style="text-align:right">
+    ${split?`<select data-i="${i}" data-f="cat">${catOptions('chi', x.cat)}</select>`:''}</div>`).join('');
+  const sum = SC.items.filter(x => x.on).reduce((a, x) => a + x.amount, 0), total = parseAmount(document.getElementById('bTotal').value);
+  const d = total - sum;
+  document.getElementById('bDiff').innerHTML = !SC.items.length ? '' : Math.abs(d) < 1000
+    ? `<span style="color:var(--olive)">✓ Tổng các món khớp tổng bill (${fmt(sum)})</span>`
+    : `<span style="color:var(--warn)">Tổng các món ${fmt(sum)} lệch ${fmt(d)} so với tổng bill${split?' – phần lệch sẽ lưu thành 1 dòng "Chênh lệch"':''}.</span>`;
+}
+document.querySelector('#dlgScan .mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SC.mode = b.dataset.mode; paintItems(); });
+document.getElementById('bItems').addEventListener('change', e => {
+  const t = e.target, i = Number(t.dataset.i), f = t.dataset.f; if (isNaN(i)) return;
+  if (f === 'on') SC.items[i].on = t.checked; else if (f === 'amount') SC.items[i].amount = parseAmount(t.value); else SC.items[i][f] = t.value;
+  paintItems();
+});
+document.getElementById('bTotal').addEventListener('change', paintItems);
+document.getElementById('bCat').addEventListener('change', e => { SC.items.forEach(x => x.cat = e.target.value); paintItems(); });
+document.getElementById('scanCam').onchange = e => { runScan(e.target.files[0]); e.target.value = ''; };
+document.getElementById('scanFile').onchange = e => { runScan(e.target.files[0]); e.target.value = ''; };
+document.getElementById('scanCancel').onclick = () => dlgScan.close();
+document.getElementById('scanRetry').onclick = openScan;
+document.getElementById('scanSave').onclick = () => {
+  const store = document.getElementById('bStore').value.trim(), date = document.getElementById('bDate').value || today();
+  const total = parseAmount(document.getElementById('bTotal').value), cat = document.getElementById('bCat').value;
+  const mk = (amount, c, note) => ({ id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), ts:Date.now(), type:'chi', amount, cat:c, note, date });
+  const add = [];
+  if (SC.mode === 'one' || !SC.items.some(x => x.on)){
+    if (!total){ toast('Nhập tổng bill'); return; }
+    const names = SC.items.filter(x => x.on && x.amount > 0).map(x => x.name).slice(0, 3).join(', ');
+    add.push(mk(total, cat, (store || 'Bill') + (names ? ' – ' + names + (SC.items.length > 3 ? '…' : '') : '')));
+  } else {
+    SC.items.filter(x => x.on && x.amount).forEach(x => add.push(mk(x.amount, x.cat, (store ? store + ': ' : '') + x.name)));
+    const d = total ? total - add.reduce((a, t) => a + t.amount, 0) : 0;
+    if (Math.abs(d) >= 1000) add.push(mk(d, cat, (store || 'Bill') + ': Chênh lệch (thuế, giảm giá, làm tròn)'));
+  }
+  DB.tx.push(...add.filter(t => t.amount)); save(); S.month = ym(date); dlgScan.close(); render();
+  toast(`Đã lưu ${add.length} khoản từ bill – ${fmt(add.reduce((a,t)=>a+t.amount,0))}`);
+};
+document.getElementById('fabScan').onclick = openScan;
+document.getElementById('txScan').onclick = openScan;
 
 /* ---------- Sự kiện chung ---------- */
 document.querySelector('nav.tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (!b) return; S.tab = b.dataset.tab; render(); window.scrollTo(0,0); });
