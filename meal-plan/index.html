@@ -234,7 +234,7 @@ details.recipe[open] summary::after{content:"–"}
       <h1>Cơm <em>hộp</em></h1>
       <div class="sub" id="sub">Trưa T2–T6 · tăng cân</div>
     </div>
-    <a class="chip ok" id="conn" href="../chi-tieu/" style="text-decoration:none">💰 Chi tiêu</a>
+    <span class="chip ok" id="conn">Lưu trên máy</span>
     <button class="iconbtn" id="openSettings" aria-label="Dữ liệu">⚙︎</button>
   </div>
 </header>
@@ -3704,16 +3704,7 @@ function build(){
     const [sheet, id, field] = k.split('|');
     const r = (d[sheet]||[]).find(x => String(x[keyOf(sheet)])===id); if (r) r[field] = v;
   });
-  S.data = d; recomputeShopping(); syncSpend();
-}
-// Gửi tiền đi chợ đã mua sang trang Chi tiêu (cùng tên miền, đọc chung localStorage)
-function syncSpend(){
-  const day = {};
-  (S.data.prep||[]).forEach(p => { const w = Number(p['Tuần']); if (!day[w]) day[w] = p['Ngày sơ chế']; });
-  const list = S.data.shopping.filter(x => x['Đã mua']===true || x['Đã mua']==='TRUE').map(x => ({
-    id: x.ID, item: x['Mặt hàng'], date: day[Number(x['Tuần'])] || (S.data.menu.find(m => Number(m['Tuần'])===Number(x['Tuần']))||{})['Ngày'] || new Date().toISOString().slice(0,10),
-    amount: Number(x['Giá thực tế']) || Number(x['Thành tiền dự tính']) || 0 }));
-  store.set('mp_spend_v1', JSON.stringify(list));
+  S.data = d; recomputeShopping();
 }
 function load(){ S.local = readLocal(); build(); render(); }
 
