@@ -234,7 +234,7 @@ details.recipe[open] summary::after{content:"–"}
       <h1>Cơm <em>hộp</em></h1>
       <div class="sub" id="sub">Trưa T2–T6 · tăng cân</div>
     </div>
-    <a class="chip ok" id="conn" href="../chi-tieu/" style="text-decoration:none">💰 Chi tiêu</a>
+    <span class="chip ok" id="conn">Lưu trên máy</span>
     <button class="iconbtn" id="openSettings" aria-label="Dữ liệu">⚙︎</button>
   </div>
 </header>
@@ -595,11 +595,11 @@ const SEED = {
    "Tuần": 0,
    "Mã giá": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
-   "Số lượng (đơn vị mua)": 0.25,
-   "Thành tiền dự tính": 27500,
+   "Số lượng (đơn vị mua)": 0.5,
+   "Thành tiền dự tính": 55000,
    "Đã mua": false,
    "Giá thực tế": "",
-   "Ghi chú": "250g cho 3 bữa"
+   "Ghi chú": "1 khay 500g: dùng ~240g, còn ~260g cấp đông sống cho tuần 1"
   },
   {
    "ID": "W0-02",
@@ -760,11 +760,11 @@ const SEED = {
    "Tuần": 1,
    "Mã giá": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
-   "Số lượng (đơn vị mua)": 0.4,
-   "Thành tiền dự tính": 44000,
+   "Số lượng (đơn vị mua)": 0.5,
+   "Thành tiền dự tính": 55000,
    "Đã mua": false,
    "Giá thực tế": "",
-   "Ghi chú": "400g, luộc/áp chảo sẵn Chủ nhật"
+   "Ghi chú": "1 khay 500g + 260g đông lạnh từ tuần 0 → dư ~360g cấp đông cho tuần 2"
   },
   {
    "ID": "W1-02",
@@ -859,11 +859,11 @@ const SEED = {
    "Tuần": 2,
    "Mã giá": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
-   "Số lượng (đơn vị mua)": 0.4,
-   "Thành tiền dự tính": 44000,
+   "Số lượng (đơn vị mua)": 0.5,
+   "Thành tiền dự tính": 55000,
    "Đã mua": false,
    "Giá thực tế": "",
-   "Ghi chú": ""
+   "Ghi chú": "1 khay 500g + ~360g đông lạnh → dư ~480g cấp đông cho tuần 3"
   },
   {
    "ID": "W2-02",
@@ -958,11 +958,11 @@ const SEED = {
    "Tuần": 3,
    "Mã giá": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
-   "Số lượng (đơn vị mua)": 0.4,
-   "Thành tiền dự tính": 44000,
+   "Số lượng (đơn vị mua)": 0,
+   "Thành tiền dự tính": 0,
    "Đã mua": false,
    "Giá thực tế": "",
-   "Ghi chú": ""
+   "Ghi chú": "Không mua: dùng ~400g gà đông lạnh từ tuần 2"
   },
   {
    "ID": "W3-02",
@@ -1035,11 +1035,11 @@ const SEED = {
    "Tuần": 4,
    "Mã giá": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
-   "Số lượng (đơn vị mua)": 0.4,
-   "Thành tiền dự tính": 44000,
+   "Số lượng (đơn vị mua)": 0.5,
+   "Thành tiền dự tính": 55000,
    "Đã mua": false,
    "Giá thực tế": "",
-   "Ghi chú": ""
+   "Ghi chú": "1 khay 500g → dư ~210g, cấp đông dùng tháng sau"
   },
   {
    "ID": "W4-02",
@@ -1353,7 +1353,7 @@ const SEED = {
    "Tuần": 0,
    "Ngày sơ chế": "2026-12-01",
    "Bước": 2,
-   "Việc": "Cắt 250g ức gà thành 3 phần ~80g",
+   "Việc": "Chia khay ức gà 500g: 3 phần ~80g nấu tối nay, phần còn lại chia túi zip ~80g/túi, ghi ngày, cấp đông sống",
    "Phút": 10,
    "Món liên quan": "T4–T6",
    "Xong": false
@@ -1423,7 +1423,7 @@ const SEED = {
    "Tuần": 1,
    "Ngày sơ chế": "2026-12-06",
    "Bước": 2,
-   "Việc": "Cắt 400g ức gà thành 5 phần ~80g; luộc 3 phần (T2–T4), ướp sẵn 2 phần (T5, T6)",
+   "Việc": "Rã đông túi gà tuần trước (chuyển xuống ngăn mát từ tối thứ Bảy) + khay gà mới: chia 5 phần ~80g; luộc 3 phần (T2–T4), ướp 2 phần (T5, T6). Gà dư chia túi 80g cấp đông",
    "Phút": 20,
    "Món liên quan": "Tất cả",
    "Xong": false
@@ -1513,7 +1513,7 @@ const SEED = {
    "Tuần": 2,
    "Ngày sơ chế": "2026-12-13",
    "Bước": 2,
-   "Việc": "Cắt ức gà 5 phần; luộc rồi xé 1 phần cho frittata T3",
+   "Việc": "Lấy gà đông lạnh (rã từ tối thứ Bảy) + gà mới: chia 5 phần; luộc xé 1 phần cho frittata T3. Gà dư cấp đông cho tuần 3",
    "Phút": 20,
    "Món liên quan": "Tất cả",
    "Xong": false
@@ -1613,7 +1613,7 @@ const SEED = {
    "Tuần": 3,
    "Ngày sơ chế": "2026-12-20",
    "Bước": 2,
-   "Việc": "Cắt ức gà 5 phần; ướp 1 phần teriyaki (nước tương + đường + tỏi)",
+   "Việc": "Tuần này không mua gà: rã đông ~400g gà từ tuần 2 (chuyển xuống ngăn mát từ tối thứ Bảy), chia 5 phần; ướp 1 phần teriyaki",
    "Phút": 15,
    "Món liên quan": "Tất cả",
    "Xong": false
@@ -1703,7 +1703,7 @@ const SEED = {
    "Tuần": 4,
    "Ngày sơ chế": "2026-12-27",
    "Bước": 2,
-   "Việc": "Cắt ức gà 5 phần; luộc xé 1 phần cho trứng chưng T3",
+   "Việc": "Dùng ~80g gà đông lạnh còn lại + khay gà 500g mới: chia 5 phần ~75g; luộc xé 1 phần cho trứng chưng T3. Phần dư (~210g) cấp đông cho tháng sau",
    "Phút": 15,
    "Món liên quan": "Tất cả",
    "Xong": false
@@ -3704,16 +3704,7 @@ function build(){
     const [sheet, id, field] = k.split('|');
     const r = (d[sheet]||[]).find(x => String(x[keyOf(sheet)])===id); if (r) r[field] = v;
   });
-  S.data = d; recomputeShopping(); syncSpend();
-}
-// Gửi tiền đi chợ đã mua sang trang Chi tiêu (cùng tên miền, đọc chung localStorage)
-function syncSpend(){
-  const day = {};
-  (S.data.prep||[]).forEach(p => { const w = Number(p['Tuần']); if (!day[w]) day[w] = p['Ngày sơ chế']; });
-  const list = S.data.shopping.filter(x => x['Đã mua']===true || x['Đã mua']==='TRUE').map(x => ({
-    id: x.ID, item: x['Mặt hàng'], date: day[Number(x['Tuần'])] || (S.data.menu.find(m => Number(m['Tuần'])===Number(x['Tuần']))||{})['Ngày'] || new Date().toISOString().slice(0,10),
-    amount: Number(x['Giá thực tế']) || Number(x['Thành tiền dự tính']) || 0 }));
-  store.set('mp_spend_v1', JSON.stringify(list));
+  S.data = d; recomputeShopping();
 }
 function load(){ S.local = readLocal(); build(); render(); }
 
@@ -3935,6 +3926,76 @@ function storageLine(m){
   return `🧊 Ngăn mát · ăn ${dmy(m['Ngày'])} (tối đa 3 ngày kể từ lúc nấu)`;
 }
 
+/* ---------- Chia hộp theo bộ hộp đang có ---------- */
+// Sửa danh sách này nếu mua thêm/đổi hộp. Hộp ngăn mát được dùng theo thứ tự.
+const BOXES = {
+  fridge: ['Hộp chữ nhật 500ml #1', 'Hộp chữ nhật 500ml #2', 'Hộp tròn 800ml'],
+  rice: 'Hộp chữ nhật 1000ml',
+  carry: 'Hộp 2 ngăn Lock&Lock',
+  zip: 'Túi zip'
+};
+const hasRiceInside = m => /^Cơm/.test(m['Món chính']);
+const needsRice = m => !hasRiceInside(m) && /(^|\s|\+)Cơm/i.test(m['Ăn kèm']||'');
+const vegOf = m => { const a = (m['Ăn kèm']||'').split('+').map(x=>x.trim()).filter(x => x && !/^Cơm/i.test(x) && !/^Nui/i.test(x) && !/phô mai/i.test(x)); return a.join(', '); };
+function boxPlan(week){
+  const meals = S.data.menu.filter(m => weekOf(m)===week && m['Trạng thái']!=='Bỏ qua').sort((a,b)=>a['Ngày']<b['Ngày']?-1:1);
+  const fridge = meals.filter(m => m['Bảo quản']!=='Cấp đông'), frz = meals.filter(m => m['Bảo quản']==='Cấp đông');
+  const plan = [], zip = { dish:0, rice:0, veg:0 };
+  // cơm trắng: 2 bữa ngăn mát đầu tiên vào hộp 1000ml, còn lại chia túi cấp đông
+  const riceMeals = meals.filter(needsRice); const riceFridge = riceMeals.filter(m => m['Bảo quản']!=='Cấp đông').slice(0,2);
+  meals.forEach(m => {
+    const cold = m['Bảo quản']!=='Cấp đông';
+    let dish;
+    if (cold){ const i = fridge.indexOf(m); dish = i < BOXES.fridge.length ? BOXES.fridge[i] + ' · ngăn mát' : (zip.dish++, BOXES.zip + ' · ngăn mát'); }
+    else { zip.dish++; dish = BOXES.zip + ' ép dẹt · ngăn đá'; }
+    let rice = '';
+    if (hasRiceInside(m)) rice = 'đã có trong món';
+    else if (needsRice(m)) { if (riceFridge.includes(m)) rice = BOXES.rice + ' · ngăn mát' + (riceFridge.length > 1 ? ' (chung ' + riceFridge.length + ' bữa)' : ''); else { zip.rice++; rice = BOXES.zip + ' 1 phần · ngăn đá'; } }
+    const parts = vegOf(m) ? vegOf(m).split(', ') : [];
+    const cuc = parts.filter(x => /dưa leo/i.test(x)), other = parts.filter(x => !/dưa leo/i.test(x));
+    const vegLines = [];
+    if (other.length) vegLines.push(other.join(', ') + ': ' + (cold && fridge.indexOf(m) < 3 ? BOXES.zip + ' lót giấy bếp · ngăn mát (rau chung cả tuần)' : 'trụng tối hôm trước (bông cải đông lạnh / cải mới)'));
+    if (cuc.length) vegLines.push('Dưa leo: cắt buổi sáng, cho vào ngăn món');
+    const veg = vegLines.length ? 'x' : '', vegWhere = vegLines;
+    plan.push({ m, dish, rice, veg, vegWhere });
+  });
+  if (plan.some(p => (p.vegWhere||[]).some(x => /lót giấy bếp/.test(x)))) zip.veg = 1;
+  // gà sống dư cần cấp đông: mô phỏng tồn kho theo kế hoạch mua
+  let stock = 0, chickenBags = 0; const weeks = [...new Set(S.data.menu.map(weekOf))].sort((a,b)=>a-b);
+  for (const w of weeks){
+    stock += S.data.shopping.filter(x => weekOf(x)===w && x['Mã giá']==='P01').reduce((a,x)=>a+(Number(x['Số lượng (đơn vị mua)'])||0)*1000, 0);
+    stock -= usageData().filter(u => u['Mã giá']==='P01' && u['Món (ID)'].startsWith('W'+w+'-')).reduce((a,u)=>a+(Number(u['Lượng dùng (đơn vị mua)'])||0)*1000, 0);
+    if (w === week){ chickenBags = stock > 30 ? Math.round(stock/80) : 0; break; }
+  }
+  return { plan, zip, chickenBags, chickenLeft: Math.max(0, Math.round(stock/10)*10), boxesUsed: Math.min(fridge.length, BOXES.fridge.length) + (riceFridge.length ? 1 : 0) };
+}
+function viewBoxes(week){
+  const B = boxPlan(week); if (!B.plan.length) return '';
+  const totalZip = B.zip.dish + B.zip.rice + B.zip.veg + B.chickenBags;
+  let h = `<div class="section-title">Chia hộp</div>
+  <div class="summary">
+    <div class="stat"><div class="k">Hộp</div><div class="v">${B.boxesUsed}/4</div><div class="h">hộp bảo quản dùng</div></div>
+    <div class="stat"><div class="k">Túi zip</div><div class="v">${totalZip}</div><div class="h">túi tuần này</div></div>
+    <div class="stat"><div class="k">Gà sống dư</div><div class="v">${B.chickenBags}</div><div class="h">${B.chickenBags?'túi ~80g · ngăn đá':'không dư'}</div></div>
+  </div><div class="card list numlist">`;
+  B.plan.forEach(p => {
+    const m = p.m;
+    h += `<div class="mini"><div><b>${esc(m['Thứ'])} ${dmy(m['Ngày'])}</b> · ${esc(m['Món chính'])}
+      <div class="small">🍲 Món: ${esc(p.dish)}</div>
+      ${p.rice?`<div class="small">🍚 Cơm: ${esc(p.rice)}</div>`:''}
+      ${(p.vegWhere||[]).map(x=>`<div class="small">🥦 ${esc(x)}</div>`).join('')}</div>
+      <div class="money small">${m['Bảo quản']==='Cấp đông'?'❄️':'🧊'}</div></div>`;
+  });
+  h += `</div><div class="card tips"><b>Mỗi sáng</b><ul style="margin:6px 0 0">
+    <li>Lấy món và cơm của hôm đó, chia vào <b>${esc(BOXES.carry)}</b>: một ngăn cơm, một ngăn món + rau.</li>
+    <li>Món cấp đông: <b>tối hôm trước</b> chuyển túi món (và túi cơm) xuống ngăn mát để rã đông.</li>
+    <li>Hộp bảo quản trống thì rửa luôn, Chủ nhật dùng lại.</li>
+    <li>Quay lò: tháo nắp hộp nhựa (hoặc mở hết khoá, đặt hờ nắp).</li>
+    ${B.chickenBags?`<li>Gà sống dư ~${B.chickenLeft}g: chia ${B.chickenBags} túi zip ~80g, ghi ngày, cấp đông cho tuần sau.</li>`:''}
+  </ul></div>`;
+  return h;
+}
+
 function viewPrep(){
   const meals = S.data.menu.filter(m => weekOf(m)===S.week).sort((a,b)=>a['Ngày']<b['Ngày']?-1:1);
   const steps = prepData().filter(p => weekOf(p)===S.week).sort((a,b)=>Number(a['Bước'])-Number(b['Bước']));
@@ -3961,6 +4022,9 @@ function viewPrep(){
     h += `<div class="step ${d?'done':''}"><input type="checkbox" class="chk" data-prep="${esc(p.ID)}" ${d?'checked':''} aria-label="Xong">
       <div><div class="name">${esc(p['Việc'])}</div><div class="meta small">${Number(p['Phút'])||0} phút · ${esc(p['Món liên quan'])}</div></div></div>`; });
   h += `</div><div class="small" style="margin:-2px 2px 0">Mẹo: bắc cơm và nồi cà ri/kho trước, trong lúc chờ thì sơ chế rau và làm các món xào nhanh.</div>`;
+
+  // 2b. Chia hộp
+  h += viewBoxes(S.week);
 
   // 3. Bảo quản & hâm
   h += `<div class="section-title">Bảo quản & hâm</div><div class="card tips"><ul style="margin:0;padding-left:18px">
