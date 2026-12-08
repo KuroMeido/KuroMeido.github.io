@@ -9,12 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* ================================================================
-   CONFIG — dán Web app URL của Apps Script vào đây để mọi máy
-   (điện thoại, máy người nhà) tự kết nối. Mật khẩu KHÔNG để ở đây
-   vì repo public; mỗi máy nhập mật khẩu 1 lần trong phần Cài đặt.
-   (xem script bên dưới: const SHEET_URL)
-   ================================================================ */
 :root{
   --bg:#fbf6ec; --paper:#fffdf8; --ink:#2a1d14; --mute:#7a6a5c; --line:#e6dccb;
   --red:#b3261e; --red-2:#8f1d17; --gold:#c8961a; --gold-soft:#f6e7bf; --green:#2f7d4f;
@@ -99,14 +93,6 @@ h1 em{font-style:normal;color:var(--red)}
 .del:hover{color:var(--red)}
 .empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);background:var(--paper)}
 
-/* settings */
-details.setup{background:var(--paper);border:1px solid var(--line);margin:24px 0;padding:0}
-details.setup summary{cursor:pointer;padding:12px 14px;font-weight:500}
-.setup .in{padding:0 14px 14px;display:grid;gap:8px}
-.setup label{font-size:13px;color:var(--mute);display:grid;gap:4px}
-.setup input{border:1px solid var(--line);padding:7px 8px;font-family:var(--mono);font-size:12px}
-.setup .row{display:flex;gap:8px;flex-wrap:wrap}
-.setup ol{margin:4px 0 0;padding-left:20px;font-size:13px;color:var(--mute)}
 .note{font-size:12px;color:var(--mute)}
 
 footer{border-top:1px solid var(--line);padding:16px 0 40px;font-size:12px;color:var(--mute);font-family:var(--mono)}
@@ -172,49 +158,26 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-size:12px;color
     <div class="chips" id="chips"></div>
     <input class="search" id="q" placeholder="Tìm món…">
     <label class="toggle"><input type="checkbox" id="hideDone"> Ẩn món đã mua</label>
+    <button class="btn" id="btnReload" type="button" title="Tải lại từ Google Sheet">↻</button>
   </div>
 
   <div id="list"></div>
 
   <p class="note">* Giá là <b>giá tham khảo ước tính</b> theo mức giá siêu thị (MM Mega Market / siêu thị lớn) cuối 2026, chưa tính khuyến mãi Tết. Bấm vào ô giá để sửa theo giá thực tế. Bấm đúp vào tên món để đổi tên.</p>
 
-  <details class="setup" id="setup">
-    <summary>⚙ Cài đặt kết nối Google Drive</summary>
-    <div class="in">
-      <label>Web app URL (Apps Script, kết thúc bằng /exec)
-        <input id="cfgUrl" placeholder="https://script.google.com/macros/s/…/exec">
-      </label>
-      <label>Mật khẩu (KEY trong Apps Script) — chỉ lưu trên máy này
-        <input id="cfgKey" type="password" placeholder="mật khẩu để thêm/sửa/xoá">
-      </label>
-      <div class="row">
-        <button class="btn primary" id="cfgSave" type="button">Lưu &amp; kết nối</button>
-        <button class="btn" id="btnReload" type="button">↻ Tải lại từ Drive</button>
-        <button class="btn" id="btnSeed" type="button">Đưa danh sách gợi ý lên Drive</button>
-        <button class="btn" id="btnDisconnect" type="button">Ngắt kết nối</button>
-      </div>
-      <ol>
-        <li>Tạo Google Sheet mới trên Drive (vd: <i>Tet2027_Checklist</i>) → <b>Extensions → Apps Script</b>.</li>
-        <li>Dán code trong <a href="apps-script.gs" target="_blank">apps-script.gs</a>, đổi <code>KEY</code>, bấm Save.</li>
-        <li><b>Deploy → New deployment → Web app</b> · Execute as: <i>Me</i> · Who has access: <i>Anyone</i> → Authorize.</li>
-        <li>Copy URL <code>/exec</code> dán vào ô trên, nhập mật khẩu, bấm <b>Lưu &amp; kết nối</b>. Sheet trống thì bấm <b>Đưa danh sách gợi ý lên Drive</b>.</li>
-      </ol>
-      <p class="note">Chưa kết nối thì trang vẫn chạy, dữ liệu tạm lưu trong trình duyệt máy này.</p>
-    </div>
-  </details>
 </main>
 
 <footer><div class="wrap">© 2027 Kuro Hitsuji · <a href="../index.html">Home</a> · <a href="../meal-plan/">Meal plan</a></div></footer>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CONFIG: dán Web app URL vào đây để mọi máy dùng chung (tuỳ chọn) ===== */
+/* ===== Google Sheet backend (Apps Script Web App) ===== */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbx1PjAJhXcRCcnbpJzZvzYnHEBtgweH5J4s1F4N6ib3rahRy_R5gzsBSx1Ri5ce7TII/exec';
-/* ========================================================================= */
+const WRITE_KEY = 'tet27-q4THzlDa';
 
 const TET = new Date('2027-02-06T00:00:00+07:00');
 const CATS = ['Mì gói & đồ khô', 'Bánh kẹo', 'Snack', 'Hạt & mứt', 'Nước uống', 'Khác'];
-const LS = { url:'tet27.url', key:'tet27.key', items:'tet27.items', hide:'tet27.hideDone' };
+const LS = { items:'tet27.items', hide:'tet27.hideDone' };
 
 // Giá tham khảo ước tính (VND) – sửa theo giá thực tế ở MM Mega Market
 const SEED = [
@@ -252,7 +215,7 @@ const SEED = [
 const st = {
   items: [], cat: 'Tất cả', q: '',
   hide: safeGet(LS.hide) === '1',
-  url: safeGet(LS.url) || SHEET_URL, key: safeGet(LS.key) || '',
+  url: SHEET_URL, key: WRITE_KEY,
 };
 const pending = new Map(); let flushTimer = null;
 
@@ -286,8 +249,8 @@ async function load(){
   setStatus('busy','ĐANG TẢI…');
   try{
     st.items = await apiGet();
-    setStatus('ok', st.key ? 'DRIVE ✓' : 'DRIVE · CHỈ XEM');
-    if(!st.items.length) toast('Sheet đang trống — mở Cài đặt và bấm "Đưa danh sách gợi ý lên Drive"');
+    setStatus('ok','DRIVE ✓');
+    if(!st.items.length) toast('Google Sheet đang trống');
   }catch(e){ setStatus('err','LỖI KẾT NỐI'); toast('Không tải được từ Drive: '+e.message); }
   render();
 }
@@ -296,7 +259,6 @@ function persistLocal(){ if(!online()) safeSet(LS.items, JSON.stringify(st.items
 
 function queueSave(item){
   if(!online()){ persistLocal(); return; }
-  if(!st.key){ toast('Nhập mật khẩu trong Cài đặt để lưu thay đổi'); return; }
   pending.set(item.id, item);
   clearTimeout(flushTimer); flushTimer = setTimeout(flush, 700);
   setStatus('busy','ĐANG LƯU…');
@@ -312,7 +274,6 @@ async function remove(id){
   if(!confirm('Xoá "'+it.name+'" khỏi danh sách?')) return;
   st.items = st.items.filter(x=>x.id!==id); pending.delete(id); render();
   if(!online()){ persistLocal(); return; }
-  if(!st.key){ toast('Nhập mật khẩu trong Cài đặt để xoá'); return; }
   setStatus('busy','ĐANG XOÁ…');
   try{ await apiPost({action:'delete', ids:[id]}); setStatus('ok','DRIVE ✓'); toast('Đã xoá'); }
   catch(e){ setStatus('err','LỖI XOÁ'); toast('Xoá thất bại: '+e.message); }
@@ -424,37 +385,7 @@ $('#addForm').addEventListener('submit', e=>{
   e.target.name.focus();
 });
 
-/* settings */
-$('#cfgUrl').value = st.url; $('#cfgKey').value = st.key;
-if(!online()) $('#setup').open = false;
-$('#cfgSave').addEventListener('click', async ()=>{
-  const url = $('#cfgUrl').value.trim(), key = $('#cfgKey').value;
-  if(url && !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){ toast('URL phải là link Apps Script (script.google.com/…/exec)'); return; }
-  st.url = url; st.key = key; safeSet(LS.url, url||null); safeSet(LS.key, key||null);
-  if(url && key){
-    setStatus('busy','KIỂM TRA…');
-    try{ await apiPost({action:'ping'}); toast('Kết nối OK, mật khẩu đúng'); }
-    catch(e){ toast('Kết nối được nhưng: '+e.message); }
-  }
-  load();
-});
-$('#btnReload').addEventListener('click', ()=>{ if(!online()) return toast('Chưa kết nối Drive'); load(); });
-$('#btnSeed').addEventListener('click', async ()=>{
-  if(!online()||!st.key) return toast('Kết nối Drive và nhập mật khẩu trước');
-  if(st.items.length) return toast('Sheet đã có dữ liệu — chỉ đưa lên khi sheet trống');
-  setStatus('busy','ĐANG TẠO…');
-  try{
-    // nếu đang có danh sách offline trên máy thì đưa lên cái đó, không thì danh sách gợi ý
-    let local=null; try{ local = JSON.parse(safeGet(LS.items)||'null'); }catch(e){}
-    st.items = await apiPost({action:'seed', items: (Array.isArray(local)&&local.length) ? local : SEED});
-    setStatus('ok','DRIVE ✓'); render(); toast('Đã đưa '+st.items.length+' món lên Drive');
-  }catch(e){ setStatus('err','LỖI'); toast('Thất bại: '+e.message); }
-});
-$('#btnDisconnect').addEventListener('click', ()=>{
-  st.url=''; st.key=''; safeSet(LS.url,null); safeSet(LS.key,null);
-  $('#cfgUrl').value=''; $('#cfgKey').value=''; load();
-  if(SHEET_URL) toast('Trang có SHEET_URL mặc định — tải lại trang sẽ tự kết nối lại');
-});
+$('#btnReload').addEventListener('click', ()=>{ flush(); load(); });
 window.addEventListener('beforeunload', e=>{ if(pending.size){ flush(); e.preventDefault(); } });
 
 /* countdown */

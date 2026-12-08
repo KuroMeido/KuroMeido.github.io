@@ -8,8 +8,8 @@ Dữ liệu lưu trong **Google Sheet trên Google Drive**, đọc/ghi qua một
 ## Đang dùng
 - Sheet: Tet2027_Checklist (Drive của kts.kuromeido) — https://docs.google.com/spreadsheets/d/1MylIoz6YGmCHgx7qpAuTpY6eAyf_YMx5034_a3Yq_do/edit
 - Apps Script project: Tet2027 Checklist API (standalone, dùng openById tới Sheet trên)
-- Web app URL đã gắn sẵn trong `SHEET_URL` của index.html
-- Mật khẩu ghi: KHÔNG lưu trong repo, nhập trong ⚙ Cài đặt trên từng máy
+- Web app URL và mật khẩu ghi gắn sẵn trong `SHEET_URL` / `WRITE_KEY` của index.html (trang tự kết nối, không cần cài đặt)
+- Lưu ý: repo public nên ai đọc source cũng thấy WRITE_KEY. Đổi KEY trong Apps Script + WRITE_KEY nếu cần
 
 ## Cài đặt (5 phút, làm 1 lần)
 
@@ -21,8 +21,7 @@ Dữ liệu lưu trong **Google Sheet trên Google Drive**, đọc/ghi qua một
    - Who has access: **Anyone**
    → Deploy → Authorize (chọn tài khoản → Advanced → Go to … (unsafe) → Allow).
 5. Copy **Web app URL** (đuôi `/exec`).
-6. Mở trang → **⚙ Cài đặt kết nối Google Drive** → dán URL + mật khẩu → **Lưu & kết nối**.
-7. Sheet đang trống → bấm **Đưa danh sách gợi ý lên Drive** (28 món có giá tham khảo).
+6. Dán URL vào `SHEET_URL` và mật khẩu vào `WRITE_KEY` trong `index.html`, rồi push.
 
 Muốn mọi máy (điện thoại, người nhà) tự kết nối: dán URL vào `const SHEET_URL = '';`
 trong `index.html` rồi push. Mật khẩu **không** để trong code (repo public) — mỗi máy nhập 1 lần.
