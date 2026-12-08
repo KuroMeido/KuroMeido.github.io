@@ -81,6 +81,7 @@ h1 em{font-style:normal;color:var(--red)}
 .item input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);cursor:pointer}
 .nm b{font-weight:500;display:block}
 .nm small{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.nm small.note-i{display:block;font-family:var(--sans);font-style:italic;color:var(--gold)}
 .nm input.ed{border:1px solid var(--gold);padding:3px 6px;width:100%}
 .price{display:flex;align-items:center;border:1px solid var(--line);background:#fff}
 .price input{border:0;width:100%;padding:5px 6px;text-align:right;font-family:var(--mono);font-size:13px;background:transparent}
@@ -163,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-size:12px;color
 
   <div id="list"></div>
 
-  <p class="note">* Giá là <b>giá tham khảo ước tính</b> theo mức giá siêu thị (MM Mega Market / siêu thị lớn) cuối 2026, chưa tính khuyến mãi Tết. Bấm vào ô giá để sửa theo giá thực tế. Bấm đúp vào tên món để đổi tên.</p>
+  <p class="note">Bấm vào ô giá để sửa theo giá thực tế. Bấm đúp vào tên món để đổi tên.</p>
 
 </main>
 
@@ -179,37 +180,7 @@ const TET = new Date('2027-02-06T00:00:00+07:00');
 const CATS = ['Mì gói & đồ khô', 'Bánh kẹo', 'Snack', 'Hạt & mứt', 'Nước uống', 'Khác'];
 const LS = { items:'tet27.items', hide:'tet27.hideDone' };
 
-// Giá tham khảo ước tính (VND) – sửa theo giá thực tế ở MM Mega Market
-const SEED = [
-  ['Mì Hảo Hảo tôm chua cay','Mì gói & đồ khô','thùng 30 gói',115000,1],
-  ['Mì Omachi xốt bò hầm','Mì gói & đồ khô','thùng 30 gói',235000,1],
-  ['Mì Kokomi 90 tôm chua cay','Mì gói & đồ khô','thùng 30 gói',120000,0],
-  ['Phở bò ăn liền Vifon','Mì gói & đồ khô','thùng 30 gói',210000,0],
-  ['Mì ly Modern lẩu Thái','Mì gói & đồ khô','thùng 24 ly',190000,0],
-  ['Xúc xích tiệt trùng Vissan','Mì gói & đồ khô','gói 5 cây',30000,3],
-  ['Pate gan Hạ Long','Mì gói & đồ khô','hộp 150g',25000,2],
-  ['Cá mòi sốt cà 3 Cô Gái','Mì gói & đồ khô','hộp 155g',22000,2],
-  ['Trứng gà','Mì gói & đồ khô','hộp 10 quả',35000,2],
-  ['Bánh quy bơ Danisa','Bánh kẹo','hộp thiếc 454g',165000,1],
-  ['Bánh quy Cosy hộp Tết','Bánh kẹo','hộp 456g',85000,1],
-  ['Chocopie Orion','Bánh kẹo','hộp 12 cái',60000,1],
-  ['Bánh Custas Orion','Bánh kẹo','hộp 12 cái',62000,0],
-  ['Kẹo Alpenliebe','Bánh kẹo','gói ~ 300g',35000,1],
-  ['Mứt Tết thập cẩm','Hạt & mứt','hộp 500g',120000,1],
-  ['Hạt dưa đỏ','Hạt & mứt','gói 500g',75000,1],
-  ['Hạt hướng dương','Hạt & mứt','gói 500g',55000,1],
-  ['Hạt điều rang muối','Hạt & mứt','hũ 500g',210000,1],
-  ['Snack khoai tây Lay\'s','Snack','gói 95g',25000,3],
-  ['Pringles','Snack','hộp 107g',52000,2],
-  ['Snack Oishi tôm cay','Snack','gói 75g',12000,4],
-  ['Rong biển Tao Kae Noi','Snack','gói 32g',28000,2],
-  ['Coca-Cola','Nước uống','thùng 24 lon',230000,1],
-  ['Pepsi','Nước uống','thùng 24 lon',215000,0],
-  ['Trà xanh Không Độ','Nước uống','thùng 24 chai',200000,0],
-  ['Sữa tươi TH true MILK','Nước uống','thùng 48 hộp 180ml',420000,1],
-  ['Nước suối Lavie','Nước uống','thùng 24 chai 500ml',100000,1],
-  ['Bia Heineken','Nước uống','thùng 24 lon',440000,0],
-].map((r,i)=>({id:'s'+(i+1).toString().padStart(2,'0'),name:r[0],category:r[1],unit:r[2],price:r[3],qty:r[4],done:false,note:''}));
+const SEED = [];
 
 /* ---------- state ---------- */
 const st = {
@@ -250,7 +221,7 @@ async function load(){
   try{
     st.items = await apiGet();
     setStatus('ok','DRIVE ✓');
-    if(!st.items.length) toast('Google Sheet đang trống');
+    
   }catch(e){ setStatus('err','LỖI KẾT NỐI'); toast('Không tải được từ Drive: '+e.message); }
   render();
 }
@@ -307,7 +278,7 @@ function renderChips(){
 
 function renderList(){
   const items = visible();
-  if(!items.length){ $('#list').innerHTML = `<div class="empty">${st.items.length?'Không có món nào khớp bộ lọc.':'Danh sách trống — thêm món ở ô phía trên.'}</div>`; return; }
+  if(!items.length){ $('#list').innerHTML = `<div class="empty">${st.items.length?'Không có món nào khớp bộ lọc.':'Chưa có món nào — thêm món ở ô phía trên.'}</div>`; return; }
   const groups = {};
   items.forEach(it=>(groups[it.category]=groups[it.category]||[]).push(it));
   const order = [...CATS, ...Object.keys(groups).filter(c=>!CATS.includes(c))];
@@ -319,7 +290,7 @@ function renderList(){
 function rowHtml(it){
   return `<div class="item ${it.done?'done':''}" data-id="${esc(it.id)}">
     <input class="ck" type="checkbox" ${it.done?'checked':''} aria-label="Đã mua">
-    <div class="nm"><b title="Bấm đúp để sửa tên">${esc(it.name)}</b><small>${esc(it.unit||'')}</small></div>
+    <div class="nm"><b title="Bấm đúp để sửa tên">${esc(it.name)}</b><small>${esc(it.unit||'')}</small>${it.note?`<small class="note-i">${esc(it.note)}</small>`:''}</div>
     <div class="pq">
       <label class="price"><input type="number" min="0" step="500" value="${it.price}" data-f="price" aria-label="Giá"><span>đ</span></label>
       <div class="qty"><button type="button" data-d="-1">−</button><input type="number" min="0" value="${it.qty}" data-f="qty" aria-label="Số lượng"><button type="button" data-d="1">+</button></div>
