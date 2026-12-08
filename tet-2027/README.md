@@ -5,6 +5,12 @@ Trang: `https://kuromeido.github.io/tet-2027/`
 Danh sách đồ ăn vặt, mì gói, nước uống… chuẩn bị Tết Đinh Mùi (Mùng 1 = 06/02/2027).
 Dữ liệu lưu trong **Google Sheet trên Google Drive**, đọc/ghi qua một Apps Script Web App.
 
+## Đang dùng
+- Sheet: Tet2027_Checklist (Drive của kts.kuromeido) — https://docs.google.com/spreadsheets/d/1MylIoz6YGmCHgx7qpAuTpY6eAyf_YMx5034_a3Yq_do/edit
+- Apps Script project: Tet2027 Checklist API (standalone, dùng openById tới Sheet trên)
+- Web app URL đã gắn sẵn trong `SHEET_URL` của index.html
+- Mật khẩu ghi: KHÔNG lưu trong repo, nhập trong ⚙ Cài đặt trên từng máy
+
 ## Cài đặt (5 phút, làm 1 lần)
 
 1. Vào Google Drive → **New → Google Sheets**, đặt tên `Tet2027_Checklist`.
