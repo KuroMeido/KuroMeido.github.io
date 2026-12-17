@@ -10,6 +10,7 @@ import { makeSummary, obsTitle, whereText, fixFirst, countBySeverity, DRAFT_MARK
 import { loadVisit, logEvent, makeReport, exportVisitZip, shareOrDownload } from './export.js';
 import { exportPackage, readPackage, findCopy, importPackage } from './transfer.js';
 import * as onedrive from './onedrive.js';
+import * as gdrive from './gdrive.js';
 
 const root = document.getElementById('app');
 let leaving = [];
@@ -141,7 +142,7 @@ function packageInput() {
       if (copy) {
         replaceId = confirm(`"${copy.name || 'This visit'}" is already on this device.\n\nOK: replace it with the package (photos and notes on this device for that visit are removed).\nCancel: keep both.`) ? copy.id : null;
       }
-      if (replaceId) await onedrive.forgetVisit(replaceId, false);
+      if (replaceId) { await onedrive.forgetVisit(replaceId, false); await gdrive.forgetVisit(replaceId, false); }
       const b2 = busy('Opening the visit…');
       const v = await importPackage(pkg, { replaceId, onProgress: b2.set });
       b2.done();
@@ -156,25 +157,46 @@ function packageInput() {
   return el;
 }
 
-// ---------- OneDrive sync ----------
+// ---------- Cloud sync (Google Drive or OneDrive) ----------
 
-async function runSync() {
-  if (!(await onedrive.isConfigured())) { location.hash = '#/settings'; toast('Set up OneDrive in Settings first.'); return; }
-  const b = busy('Connecting to OneDrive…');
+const CLOUDS = {
+  gdrive: { mod: gdrive, name: 'Google Drive' },
+  onedrive: { mod: onedrive, name: 'OneDrive' }
+};
+let providerNow = 'gdrive';
+async function cloud() {
+  providerNow = await db.getSetting('syncProvider', 'gdrive');
+  const c = CLOUDS[providerNow];
+  if (c && providerNow === 'gdrive' && await gdrive.isConfigured()) gdrive.preload().catch(() => { /* offline: try again on tap */ });
+  return c ? { key: providerNow, ...c } : null;
+}
+
+function runSync() {
+  // Google opens its sign-in window only if asked straight away in the tap.
+  const early = providerNow === 'gdrive' ? gdrive.requestToken(true).catch((e) => e) : null;
+  return doSync(early);
+}
+
+async function doSync(early) {
+  const c = await cloud();
+  if (!c || !(await c.mod.isConfigured())) { location.hash = '#/settings'; toast('Set up sync in Settings first.'); return; }
+  const b = busy(`Connecting to ${c.name}…`);
   try {
-    const r = await onedrive.syncAll({
+    if (early) { const t = await early; if (t instanceof Error) throw t; }
+    if (c.key === 'gdrive' && !(await gdrive.signedInAs())) await gdrive.signIn();
+    const r = await c.mod.syncAll({
       onProgress: b.set,
       onConflict: async (name) => {
         b.done();
         let pick = 'skip';
-        if (confirm(`"${name}" was changed on this device and in OneDrive since the last sync.\n\nOK: keep this device's version (it replaces the OneDrive copy).\nCancel: see other choices.`)) pick = 'local';
-        else if (confirm(`Use the OneDrive version of "${name}" instead? It replaces this device's copy.\n\nCancel: skip this visit for now.`)) pick = 'remote';
+        if (confirm(`"${name}" was changed on this device and in ${c.name} since the last sync.\n\nOK: keep this device's version (it replaces the ${c.name} copy).\nCancel: see other choices.`)) pick = 'local';
+        else if (confirm(`Use the ${c.name} version of "${name}" instead? It replaces this device's copy.\n\nCancel: skip this visit for now.`)) pick = 'remote';
         busy('Syncing…');
         return pick;
       },
       onRemoteGone: async (name) => {
         b.done();
-        const del = confirm(`"${name}" was removed from OneDrive, probably on another device.\n\nOK: remove it from this device too.\nCancel: keep it here and upload it to OneDrive again.`);
+        const del = confirm(`"${name}" was removed from ${c.name}, probably on another device.\n\nOK: remove it from this device too.\nCancel: keep it here and upload it to ${c.name} again.`);
         busy('Syncing…');
         return del ? 'delete' : 'upload';
       }
@@ -184,10 +206,10 @@ async function runSync() {
     const parts = [];
     if (r.uploaded) parts.push(`${r.uploaded} sent`);
     if (r.downloaded) parts.push(`${r.downloaded} received`);
-    if (r.removed) parts.push(`${r.removed} removed from OneDrive`);
+    if (r.removed) parts.push(`${r.removed} removed from ${c.name}`);
     if (r.removedHere) parts.push(`${r.removedHere} removed from this device`);
     if (r.skipped) parts.push(`${r.skipped} skipped`);
-    toast(parts.length ? `OneDrive sync done: ${parts.join(', ')}.` : 'OneDrive sync done: everything was up to date.', 6000);
+    toast(parts.length ? `${c.name} sync done: ${parts.join(', ')}.` : `${c.name} sync done: everything was up to date.`, 6000);
     render();
   } catch (e) {
     b.done();
@@ -197,12 +219,13 @@ async function runSync() {
 }
 
 async function syncCard() {
-  if (!(await onedrive.isConfigured())) return null;
-  const who = await onedrive.signedInAs();
-  const last = await db.getSetting('odLastSync', 0);
+  const c = await cloud();
+  if (!c || !(await c.mod.isConfigured())) return null;
+  const who = await c.mod.signedInAs();
+  const last = await db.getSetting(`${c.key === 'gdrive' ? 'gd' : 'od'}LastSync`, 0);
   return h('section', { class: 'card sync-card' },
     h('div', { class: 'row-between' },
-      h('div', null, h('strong', null, 'OneDrive'),
+      h('div', null, h('strong', null, c.name),
         h('div', { class: 'muted small' }, who ? `${who}${last ? ' · last sync ' + localStamp(last) : ''}` : 'Not signed in')),
       h('button', { class: 'btn small', onclick: runSync }, who ? 'Sync now' : 'Sign in and sync')));
 }
@@ -1037,7 +1060,7 @@ async function screenSettings() {
         field('Voice language for notes', langSel('noteLang', st.noteLang)),
         field('Voice language for grid references', langSel('gridLang', st.gridLang)),
         h('label', { class: 'row' }, autoGps, h('span', null, 'Read GPS for each new photo (needs HTTPS)'))),
-      await oneDriveSettings(),
+      await syncSettings(),
       h('section', { class: 'section' },
         h('h2', null, 'Data on this phone'), storage,
         h('p', { class: 'muted small' }, 'Visits, plans and photos stay in this browser until you export or sync them. Clearing the browser data removes them.'),
@@ -1051,7 +1074,59 @@ async function screenSettings() {
   );
 }
 
-async function oneDriveSettings() {
+async function syncSettings() {
+  const c = await cloud();
+  const provider = h('select', null,
+    h('option', { value: 'off' }, 'Off (this device only)'),
+    h('option', { value: 'gdrive' }, 'Google Drive (your account)'),
+    h('option', { value: 'onedrive' }, 'OneDrive (work account)'));
+  provider.value = c ? c.key : 'off';
+  provider.addEventListener('change', async () => { await db.setSetting('syncProvider', provider.value); render(); });
+  const body = !c ? [] : c.key === 'gdrive' ? await gdriveFields() : await onedriveFields();
+  return h('section', { class: 'section' },
+    h('h2', null, 'Sync between devices'),
+    h('p', { class: 'muted small' }, 'Keep visits, plans and photos in your own cloud storage, so the PC and the phone see the same visits. Nothing is sent until you sign in and tap Sync. Plan sheets can be confidential: store them only where your company allows.'),
+    field('Sync with', provider), ...body);
+}
+
+function syncButtons(mod, who, last) {
+  return h('div', { class: 'row-between' },
+    h('span', { class: 'muted small' }, who ? `Signed in as ${who}${last ? ' · last sync ' + localStamp(last) : ''}` : 'Not signed in'),
+    who
+      ? h('span', null,
+        h('button', { class: 'btn small', onclick: runSync }, 'Sync now'), ' ',
+        h('button', { class: 'btn ghost small', onclick: async () => { await mod.signOut(); toast('Signed out on this device.'); render(); } }, 'Sign out'))
+      : h('button', { class: 'btn small', onclick: runSync }, 'Sign in and sync'));
+}
+
+function hiddenButton(mod, hidden) {
+  return hidden ? h('button', { class: 'btn ghost small', onclick: async () => { await mod.showHiddenAgain(); toast('Hidden visits will come back on the next sync.'); render(); } }, `Bring back ${hidden} hidden visit${hidden === 1 ? '' : 's'}`) : null;
+}
+
+async function gdriveFields() {
+  const cfg = await gdrive.config();
+  const clientId = h('input', { type: 'text', value: cfg.clientId, placeholder: '1234567890-abc….apps.googleusercontent.com', autocomplete: 'off', spellcheck: 'false' });
+  clientId.addEventListener('change', async () => {
+    const id = clientId.value.trim();
+    if (id && !/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(id)) { toast('The client ID looks wrong: it should end with .apps.googleusercontent.com'); return; }
+    if (id !== cfg.clientId && await gdrive.signedInAs()) await gdrive.signOut();
+    await db.setSetting('gdClientId', id);
+    gdrive.reset();
+    render();
+  });
+  const originBox = h('input', { type: 'text', value: gdrive.origin(), readonly: true });
+  originBox.addEventListener('focus', () => originBox.select());
+  const who = cfg.clientId ? await gdrive.signedInAs() : null;
+  return [
+    field('OAuth client ID (Google Cloud)', clientId),
+    field('Authorised JavaScript origin for the OAuth client', originBox, 'Add this exact address to the client in Google Cloud.'),
+    h('p', { class: 'muted small' }, 'Files go to a folder "Site Capture" in your My Drive. The app can see only the files it made there.'),
+    cfg.clientId ? syncButtons(gdrive, who, await db.getSetting('gdLastSync', 0)) : null,
+    hiddenButton(gdrive, await gdrive.hiddenCount())
+  ];
+}
+
+async function onedriveFields() {
   const cfg = await onedrive.config();
   const clientId = h('input', { type: 'text', value: cfg.clientId, placeholder: '00000000-0000-0000-0000-000000000000', autocomplete: 'off', spellcheck: 'false' });
   const tenant = h('input', { type: 'text', value: cfg.tenant === 'organizations' ? '' : cfg.tenant, placeholder: 'Directory (tenant) ID, or leave empty', autocomplete: 'off', spellcheck: 'false' });
@@ -1078,23 +1153,14 @@ async function oneDriveSettings() {
   const redirect = h('input', { type: 'text', value: onedrive.redirectUri(), readonly: true });
   redirect.addEventListener('focus', () => redirect.select());
   const who = cfg.clientId ? await onedrive.signedInAs() : null;
-  const hidden = await onedrive.hiddenCount();
-  const last = await db.getSetting('odLastSync', 0);
-  return h('section', { class: 'section' },
-    h('h2', null, 'Sync with OneDrive'),
-    h('p', { class: 'muted small' }, 'Keep visits, plans and photos in your own work OneDrive, so the PC and the phone see the same visits. It needs an app registration from your company. Nothing is sent until you sign in and tap Sync.'),
+  return [
     field('Application (client) ID', clientId),
     field('Directory (tenant) ID', tenant, 'Leave empty to sign in with any work account.'),
     field('Where to keep the data', mode),
     field('Redirect URI for the app registration', redirect, 'Register this exact address as a Single-page application redirect URI.'),
-    cfg.clientId ? h('div', { class: 'row-between' },
-      h('span', { class: 'muted small' }, who ? `Signed in as ${who}${last ? ' · last sync ' + localStamp(last) : ''}` : 'Not signed in'),
-      who
-        ? h('span', null,
-          h('button', { class: 'btn small', onclick: runSync }, 'Sync now'), ' ',
-          h('button', { class: 'btn ghost small', onclick: async () => { await onedrive.signOut(); toast('Signed out of OneDrive on this device.'); render(); } }, 'Sign out'))
-        : h('button', { class: 'btn small', onclick: async () => { try { await onedrive.signIn(); } catch (e) { alert(e.message || String(e)); } } }, 'Sign in')) : null,
-    hidden ? h('button', { class: 'btn ghost small', onclick: async () => { await onedrive.showHiddenAgain(); toast('Hidden OneDrive visits will come back on the next sync.'); render(); } }, `Bring back ${hidden} visit${hidden === 1 ? '' : 's'} hidden from OneDrive`) : null);
+    cfg.clientId ? syncButtons(onedrive, who, await db.getSetting('odLastSync', 0)) : null,
+    hiddenButton(onedrive, await onedrive.hiddenCount())
+  ];
 }
 
 // ---------- start ----------
