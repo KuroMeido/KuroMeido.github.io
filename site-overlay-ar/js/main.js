@@ -468,11 +468,19 @@ renderCaptures();
 ['panel', 'bar', 'start'].forEach((id) => $(id).addEventListener('beforexrselect', (e) => e.preventDefault()));
 
 $('btnSample').onclick = () => loadModel('samples/sample_office_corner.glb', 'sample_office_corner.glb (mock)');
-$('fileModel').onchange = async (e) => {
-  const f = e.target.files[0]; if (!f) return;
-  if (f.name.toLowerCase().endsWith('.gltf')) loadModel(await f.text(), f.name);
-  else loadModel(await f.arrayBuffer(), f.name);
-};
+async function openModelFile(f) {
+  if (!f) return;
+  const buf = await f.arrayBuffer();
+  // Decide by content, not by name: a downloaded copy can lose its .glb ending
+  const magic = new TextDecoder().decode(new Uint8Array(buf, 0, Math.min(4, buf.byteLength)));
+  if (magic === 'glTF') return loadModel(buf, f.name);
+  if (f.name.toLowerCase().endsWith('.gltf') || new TextDecoder().decode(new Uint8Array(buf, 0, Math.min(64, buf.byteLength))).trim().startsWith('{'))
+    return loadModel(new TextDecoder().decode(buf), f.name);
+  toast('This file is not a glTF model (.glb or .gltf).');
+}
+$('fileModel').onchange = (e) => { openModelFile(e.target.files[0]); e.target.value = ''; };
+addEventListener('dragover', (e) => { if (mode === 'none') e.preventDefault(); });
+addEventListener('drop', (e) => { if (mode !== 'none') return; e.preventDefault(); openModelFile(e.dataTransfer.files[0]); });
 $('btnAR').onclick = startAR;
 $('btnDesktop').onclick = startDesktop;
 // In AR the next screen tap sets the point; on desktop the next click on the scene does.
