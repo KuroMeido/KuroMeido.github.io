@@ -8,6 +8,7 @@ import { importPlanFile } from './plans.js';
 import { PlanView } from './planview.js';
 import { makeSummary, obsTitle, whereText, fixFirst, countBySeverity, DRAFT_MARK } from './draft.js';
 import { loadVisit, logEvent, makeReport, exportVisitZip, shareOrDownload } from './export.js';
+import { exportPackage, readPackage, findCopy, importPackage } from './transfer.js';
 
 const root = document.getElementById('app');
 let leaving = [];
@@ -102,6 +103,57 @@ async function render() {
 
 window.addEventListener('hashchange', render);
 
+// ---------- Moving a visit between devices ----------
+
+function visitHref(v) {
+  return v.status === 'setup' ? `#/v/${v.id}/setup` : v.status === 'finished' ? `#/v/${v.id}/report` : `#/v/${v.id}`;
+}
+
+async function sendPackage(visitId, onDone) {
+  const b = busy('Packing the visit…');
+  try {
+    const r = await exportPackage(visitId, b.set);
+    b.done();
+    const how = await shareOrDownload(r.blob, r.name);
+    const msg = how === 'cancelled' ? 'Sharing cancelled. Press again to share or save it.'
+      : `${r.name} (${bytesLabel(r.blob.size)}) ${how === 'shared' ? 'shared' : 'saved to Downloads'}. Open it on the other device with "Open visit package".`;
+    if (onDone) onDone(msg); else toast(msg, 7000);
+  } catch (e) {
+    b.done();
+    console.error(e);
+    alert('Could not pack the visit: ' + (e.message || e));
+  }
+}
+
+function packageInput() {
+  const el = h('input', { type: 'file', accept: '.zip,application/zip,application/x-zip-compressed', class: 'visually-hidden', id: 'pkgfile' });
+  el.addEventListener('change', async () => {
+    const f = el.files[0];
+    el.value = '';
+    if (!f) return;
+    const b = busy('Reading the package…');
+    try {
+      const pkg = await readPackage(f);
+      const copy = await findCopy(pkg.m);
+      b.done();
+      let replaceId = null;
+      if (copy) {
+        replaceId = confirm(`"${copy.name || 'This visit'}" is already on this device.\n\nOK: replace it with the package (photos and notes on this device for that visit are removed).\nCancel: keep both.`) ? copy.id : null;
+      }
+      const b2 = busy('Opening the visit…');
+      const v = await importPackage(pkg, { replaceId, onProgress: b2.set });
+      b2.done();
+      toast(`Opened "${v.name || 'visit'}": ${pkg.m.sheets.length} plan sheet${pkg.m.sheets.length === 1 ? '' : 's'}, ${pkg.m.obs.length} photo${pkg.m.obs.length === 1 ? '' : 's'}.`);
+      location.hash = visitHref(v);
+    } catch (e) {
+      b.done();
+      console.error(e);
+      alert(e.message || String(e));
+    }
+  });
+  return el;
+}
+
 // ---------- Home: visits ----------
 
 async function screenHome() {
@@ -111,16 +163,19 @@ async function screenHome() {
     const obs = await db.byVisit('obs', v.id);
     const sheets = await db.byVisit('sheets', v.id);
     const status = v.status === 'setup' ? 'Set up' : v.status === 'finished' ? 'Finished' : 'In progress';
-    const href = v.status === 'setup' ? `#/v/${v.id}/setup` : v.status === 'finished' ? `#/v/${v.id}/report` : `#/v/${v.id}`;
+    const href = visitHref(v);
     list.appendChild(h('a', { class: 'card visit-card', href },
       h('div', { class: 'row-between' }, h('strong', null, v.name || 'Visit'), h('span', { class: 'pill ' + v.status }, status)),
       h('div', { class: 'muted' }, `${v.site || ''} · ${niceDate(v.startedAt || v.createdAt)}`),
       h('div', { class: 'muted small' }, `${sheets.length} plan sheet${sheets.length === 1 ? '' : 's'} · ${obs.length} photo${obs.length === 1 ? '' : 's'}`)));
   }
-  if (!visits.length) list.appendChild(h('div', { class: 'empty' }, h('p', null, 'No visits yet.'), h('p', { class: 'muted' }, 'Start a visit, upload the plan sheets you will walk, then take photos and pin them.')));
+  if (!visits.length) list.appendChild(h('div', { class: 'empty' }, h('p', null, 'No visits yet.'), h('p', { class: 'muted' }, 'Start a visit, upload the plan sheets you will walk, then take photos and pin them. Or set the visit up on the PC and open its package here.')));
   mount(
     topbar('Site Capture', null, h('a', { class: 'iconbtn', href: '#/settings', 'aria-label': 'Settings' }, '⚙')),
-    h('main', { class: 'page' }, httpsBanner(), list),
+    h('main', { class: 'page' }, httpsBanner(), list,
+      packageInput(),
+      h('label', { class: 'upload small', for: 'pkgfile' }, h('strong', null, 'Open visit package'),
+        h('span', { class: 'muted small' }, 'A .sitecapture.zip made on another device, for example a visit set up on the PC.'))),
     h('div', { class: 'bottombar' }, h('a', { class: 'btn primary big', href: '#/new' }, '+ New visit'))
   );
 }
@@ -225,7 +280,11 @@ async function screenSetup(visitId) {
       h('section', { class: 'section' },
         h('h2', null, 'Report template'),
         h('p', { class: 'muted small' }, 'Put {{REPORT}} where the findings should go. {{SITE}}, {{ADDRESS}}, {{DATE}}, {{PREPARED_BY}} and {{VISIT_NAME}} are filled in.'),
-        tplInput, tplBox)),
+        tplInput, tplBox),
+      h('section', { class: 'section' },
+        h('h2', null, 'Move to another device'),
+        h('p', { class: 'muted small' }, 'Set the visit up on the PC, then pack it and open the file on the phone with "Open visit package". The file holds the plan sheets, so send it privately (cable, Zalo or mail to yourself, company OneDrive), not by a public link.'),
+        h('button', { class: 'btn', disabled: !canStart, onclick: () => { save.flush(); sendPackage(visit.id); } }, 'Export visit package'))),
     h('div', { class: 'bottombar' }, !canStart ? h('p', { class: 'muted small center' }, 'Upload at least one plan sheet to start.') : null, startBtn)
   );
 }
@@ -891,6 +950,10 @@ async function screenReport(visitId) {
           h('button', { class: 'btn big', onclick: () => run(exportVisitZip, 'Packing the visit folder…') }, 'Export visit folder (.zip)')),
         h('p', { class: 'muted small' }, 'The folder holds photos/, observations.csv, report.docx, plans_with_pins/, timing.csv and visit.json.'),
         result),
+      h('section', { class: 'section' },
+        h('h2', null, 'Open on the PC'),
+        h('p', { class: 'muted small' }, 'Pack the whole visit (plans, photos, pins, notes) and open it in Site Capture on the PC to finish the report there. Send the file privately.'),
+        h('button', { class: 'btn', onclick: () => { saveV.flush(); sendPackage(visit.id, (m) => { result.textContent = m; }); } }, 'Export visit package')),
       finished ? h('button', { class: 'btn ghost', onclick: () => reopen(visit) }, 'Add more photos') : null)
   );
 }
