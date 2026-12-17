@@ -210,7 +210,7 @@ dialog h2{color:var(--olive)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .photo .cr{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:99px;text-decoration:none}
 .photo .lbl{position:absolute;left:8px;bottom:6px;font-size:10px;color:#fff;background:rgba(78,95,58,.85);padding:2px 7px;border-radius:99px;letter-spacing:.04em}
-details.recipe{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.recipe{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 details.recipe summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-family:"Playfair Display",serif;font-weight:600;color:var(--olive);font-size:16px}
 details.recipe summary::-webkit-details-marker{display:none}
 details.recipe summary::after{content:"+";font-family:Inter,sans-serif;color:var(--terra);font-size:20px;line-height:1}
@@ -3947,10 +3947,10 @@ function weekChips(){
 
 
 function recipeOf(m){ return (SEED.recipes||{})[m['Món chính']] || null; }
-function recipeHTML(m){
+function recipeHTML(m, open, title){
   const r = recipeOf(m);
-  if (!r) return `<details class="recipe"><summary>Cách làm</summary><div class="rc-meta">Món bạn đã đổi tên nên chưa có công thức có sẵn.</div></details>`;
-  return `<details class="recipe"><summary>Cách làm chi tiết</summary>
+  if (!r) return `<details class="recipe" ${open?'open':''}><summary>${title?esc(title):'Cách làm'}</summary><div class="rc-meta">Món bạn đã đổi tên nên chưa có công thức có sẵn.</div></details>`;
+  return `<details class="recipe" ${open?'open':''}><summary>${title?esc(title):'Cách làm chi tiết'}</summary>
     <div class="rc-meta">⏱ ${esc(r.time)} · định lượng 1 hộp – nấu nhiều phần thì nhân lên</div>
     <div class="rc-h">Nguyên liệu</div><ul class="rc-ing">${r.ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <div class="rc-h">Các bước</div><ol class="rc-steps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
@@ -4093,7 +4093,8 @@ function viewStats(){
 // quy đổi 1 đơn vị mua -> [số lượng, đơn vị nhỏ]
 const UNITS = {P01:[1000,'g'],P02:[1,'con'],P03:[10,'quả'],P04:[4,'hộp 180ml'],P05:[12,'lát'],P06:[4,'hộp'],
   P07:[200,'g'],P09:[150,'g'],P10:[200,'g'],P11:[150,'g'],P12:[1000,'g'],P13:[1000,'g'],P14:[1000,'g'],
-  P15:[1000,'g'],P16:[500,'g'],P17:[500,'g'],P18:[500,'g'],P20:[10,'phần'],P21:[400,'g'],P22:[510,'g']};
+  P15:[1000,'g'],P16:[500,'g'],P17:[500,'g'],P18:[500,'g'],P20:[10,'phần'],P21:[400,'g'],P22:[510,'g'],
+  P23:[5000,'g'],P24:[1000,'ml'],P25:[1000,'g'],P26:[3,'mẻ bột'],P27:[250,'ml'],P28:[1000,'g'],P29:[1000,'g']};
 const SKIP_INV = ['P19','P23','P24'];
 const isTrue = v => v===true || v==='TRUE' || v==='true';
 function amt(pid, units){
@@ -4195,6 +4196,7 @@ function viewBoxes(week){
   return h;
 }
 
+function weekMealsTotal(){ return S.data.menu.filter(m => weekOf(m)===S.week && m['Trạng thái']!=='Bỏ qua'); }
 function viewPrep(){
   const meals = S.data.menu.filter(m => weekOf(m)===S.week).sort((a,b)=>a['Ngày']<b['Ngày']?-1:1);
   const steps = prepData().filter(p => weekOf(p)===S.week).sort((a,b)=>Number(a['Bước'])-Number(b['Bước']));
@@ -4213,13 +4215,38 @@ function viewPrep(){
   });
   h += `</div>`;
 
+  // 1b. Định lượng cả tuần
+  {
+    const tally = {}; const ids = new Set(weekMealsTotal().map(m => m.ID));
+    usageData().forEach(u => { if (ids.has(u['Món (ID)'])) tally[u['Mã giá']] = (tally[u['Mã giá']]||0) + (Number(u['Lượng dùng (đơn vị mua)'])||0); });
+    const nm = {}; S.data.prices.forEach(x => nm[x.ID] = x['Mặt hàng']);
+    const rows = Object.entries(tally).filter(([pid]) => pid !== 'P19').sort((a,b)=>a[0]<b[0]?-1:1);
+    if (rows.length){
+      h += `<div class="section-title">Định lượng cả tuần <small>${ids.size} hộp</small></div><div class="card list">` +
+        rows.map(([pid,v]) => `<div class="mini"><div>${esc((nm[pid]||pid).replace(/\s*\(.*\)$/,''))}</div><div class="money"><b>${amt(pid, v)}</b></div></div>`).join('') +
+        `<div class="mini"><div class="small">+ tỏi, hành, gừng, sả, nước mắm, nước tương, đường, muối, tiêu</div><div></div></div></div>`;
+    }
+  }
+
   // 2. Lịch sơ chế
   const sun = steps[0] ? steps[0]['Ngày sơ chế'] : '';
   const wd = sun ? ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][new Date(sun+'T00:00:00Z').getUTCDay()] : '';
   h += `<div class="section-title">Sơ chế ${wd} ${dmy(sun)} · ~${Math.round(mins/5)*5} phút · ${doneSteps}/${steps.length}</div><div class="card list">`;
-  steps.forEach(p => { const d=isTrue(p['Xong']);
+  const weekMeals = S.data.menu.filter(m => weekOf(m)===S.week && m['Trạng thái']!=='Bỏ qua');
+  const shown = new Set();
+  // công thức gắn vào bước CUỐI CÙNG nhắc tới món đó (thường là bước nấu, sau bước ướp)
+  const daysOf = p => { const rel = String(p['Món liên quan']||''); return /–|Tất cả/.test(rel) ? [] : (rel.match(/T\d/g) || []); };
+  const lastIdx = {}; steps.forEach((p, i) => daysOf(p).forEach(dd => lastIdx[dd] = i));
+  steps.forEach((p, i) => { const d=isTrue(p['Xong']);
+    const rel = String(p['Món liên quan']||'');
+    const days = daysOf(p).filter(dd => lastIdx[dd] === i);
+    const recs = days.map(dd => weekMeals.find(m => m['Thứ']===dd)).filter(m => m && !shown.has(m['Món chính']));
+    recs.forEach(m => shown.add(m['Món chính']));
     h += `<div class="step ${d?'done':''}"><input type="checkbox" class="chk" data-prep="${esc(p.ID)}" ${d?'checked':''} aria-label="Xong">
-      <div><div class="name">${esc(p['Việc'])}</div><div class="meta small">${Number(p['Phút'])||0} phút · ${esc(p['Món liên quan'])}</div></div></div>`; });
+      <div><div class="name">${esc(p['Việc'])}</div><div class="meta small">${Number(p['Phút'])||0} phút · ${esc(rel)}</div>
+      ${recs.map(m => recipeHTML(m, !d, `${m['Thứ']} · ${m['Món chính']}`)).join('')}</div></div>`; });
+  const missing = weekMeals.filter(m => !shown.has(m['Món chính']));
+  if (missing.length) h += `<div class="step"><span></span><div><div class="name">Công thức các món còn lại</div>${missing.map(m => recipeHTML(m, true, `${m['Thứ']} · ${m['Món chính']}`)).join('')}</div></div>`;
   h += `</div><div class="small" style="margin:-2px 2px 0">Mẹo: bắc cơm và nồi cà ri/kho trước, trong lúc chờ thì sơ chế rau và làm các món xào nhanh.</div>`;
 
   // 2b. Chia hộp
