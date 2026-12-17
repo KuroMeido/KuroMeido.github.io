@@ -10,6 +10,7 @@ import { OrbitControls } from '../lib/addons/controls/OrbitControls.js';
 import { solveTwoPoint, modelToWorld } from './align.js';
 import { Store, STATUS_COLORS } from './store.js';
 import { downloadCsv, downloadJson, downloadDocx } from './report.js';
+import { Capture, download, shareFile } from './capture.js';
 
 const $ = (id) => document.getElementById(id);
 const store = new Store();
@@ -46,6 +47,8 @@ let hitSource = null, xrHit = null; // latest real hit (world Vector3) and its n
 const pointer = new THREE.Vector2(0, 0); // NDC, desktop hover/click
 const raycaster = new THREE.Raycaster();
 const matCache = new Map();
+const capture = new Capture({ renderer, scene, getOverlayText: () => (mode === 'none' ? '' : $('readout').textContent),
+  toast: (m) => toast(m), onSaved: () => renderCaptures(), log: (ev, data) => store.log(ev, data) });
 
 function makePin(color) {
   const g = new THREE.Group();
@@ -372,13 +375,13 @@ async function startAR() {
   enterWorkMode('ar');
   try {
     const session = await navigator.xr.requestSession('immersive-ar', {
-      requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'local-floor'],
+      requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'local-floor', 'camera-access'],
       domOverlay: { root: $('overlay') } });
     renderer.xr.setReferenceSpaceType('local');
     await renderer.xr.setSession(session);
     const viewerSpace = await session.requestReferenceSpace('viewer');
     hitSource = await session.requestHitTestSource({ space: viewerSpace });
-    session.addEventListener('end', () => { hitSource = null; xrHit = null; reticle.visible = false; leaveWorkMode(); });
+    session.addEventListener('end', () => { capture.stopVideo(); hitSource = null; xrHit = null; reticle.visible = false; leaveWorkMode(); });
     if (!controllerReady) {
       const controller = renderer.xr.getController(0);
       controller.addEventListener('select', act);
@@ -407,6 +410,7 @@ function enterWorkMode(m) {
   showTab('align'); renderIssues();
 }
 function leaveWorkMode() {
+  capture.stopVideo();
   if (mode === 'desktop') { document.body.classList.remove('desktop'); if (simSite) simSite.visible = false; if (controls) controls.enabled = false; }
   mode = 'none'; $('start').hidden = false; $('hud').hidden = true; $('panel').hidden = true; $('bar').hidden = true;
   markA.visible = markB.visible = false; realA = realB = null; reticle.visible = false;
@@ -423,6 +427,8 @@ renderer.setAnimationLoop((t, frame) => {
   }
   if (mode !== 'none' && model) updateReadout();
   renderer.render(scene, camera);
+  capture.afterRender(frame);
+  if (capture.recording) $('btnRec').textContent = '■ ' + fmtTime(capture.elapsed());
 });
 
 // ---------- UI wiring ----------
@@ -437,6 +443,28 @@ $('btnCollapse').onclick = () => $('panel').classList.toggle('collapsed');
 $('btnPanel').onclick = () => $('panel').classList.toggle('collapsed');
 $('btnExit').onclick = () => { const s = renderer.xr.getSession(); if (s) s.end(); else leaveWorkMode(); };
 // Taps on the UI must not also fire an AR "select"
+$('btnPhoto').onclick = () => capture.takePhoto();
+$('btnRec').onclick = () => {
+  if (capture.recording) { capture.stopVideo(); $('btnRec').textContent = '● Video'; $('btnRec').classList.remove('rec'); }
+  else if (capture.startVideo() !== false) { $('btnRec').classList.add('rec'); }
+};
+function renderCaptures() {
+  const box = $('captureList'); if (!box) return;
+  box.innerHTML = capture.items.length ? '' : '<p class="small muted">No photos or videos yet. Use 📷 and ● at the top.</p>';
+  for (const it of capture.items) {
+    const div = document.createElement('div'); div.className = 'item';
+    div.innerHTML = `${it.kind === 'video' ? '🎬' : '📷'} ${escapeHtml(it.name)} <span class="tag">${(it.blob.size / 1e6).toFixed(1)} MB</span>
+      <div class="acts"><button data-a="save">Save again</button><button data-a="share">Share / save to gallery</button></div>`;
+    div.querySelector('[data-a=save]').onclick = () => download(it.blob, it.name);
+    div.querySelector('[data-a=share]').onclick = async () => {
+      if (renderer.xr.isPresenting) { toast('Leave AR first, then share.'); return; }
+      try { if (!(await shareFile(it.blob, it.name))) toast('Sharing files is not supported here. Use Save again.'); }
+      catch (e) { if (e.name !== 'AbortError') toast('Share failed: ' + e.message); }
+    };
+    box.appendChild(div);
+  }
+}
+renderCaptures();
 ['panel', 'bar', 'start'].forEach((id) => $(id).addEventListener('beforexrselect', (e) => e.preventDefault()));
 
 $('btnSample').onclick = () => loadModel('samples/sample_office_corner.glb', 'sample_office_corner.glb (mock)');
@@ -538,6 +566,7 @@ function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 4000);
 }
+function fmtTime(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function fmtSigned(v) { const n = Number(v); return (n > 0 ? '+' : '') + (Number.isInteger(n) ? n : n.toFixed(1)); }
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function shrinkImage(file, max) {
@@ -556,4 +585,4 @@ function shrinkImage(file, max) {
 // Test hook for automated checks (desktop only)
 window.__siteoverlay = { loadModel, startDesktop, setRealPoint, solveAlignment, modelRoot, store, pointer, camera, SIM,
   refs: () => refs, act, selectEl, get liveDeviationCm() { return liveDeviationCm; }, modelToWorld,
-  setAim: (t) => (aimTool = t), updateReadout, controls: () => controls, renderIssues, applyMaterials };
+  setAim: (t) => (aimTool = t), capture, updateReadout, controls: () => controls, renderIssues, applyMaterials };

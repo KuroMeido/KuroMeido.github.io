@@ -18,7 +18,7 @@
     <label class="field">Session name <input id="sessionName" placeholder="e.g. Level 7 ceiling check (demo)"></label>
     <div class="row">
       <button id="btnSample" class="ghost">Use sample model</button>
-      <label class="ghost button">Open .glb / .gltf<input id="fileModel" type="file" accept=".glb,.gltf,model/gltf-binary" hidden></label>
+      <label class="ghost button">Open .glb / .gltf<input id="fileModel" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json,application/octet-stream" hidden></label>
     </div>
     <p id="modelInfo" class="muted">No model loaded.</p>
     <div class="row">
@@ -101,11 +101,16 @@
 
     <div data-pane="evidence" hidden>
       <div id="evidence" class="small"></div>
+      <h3 class="small">Photos and videos (this session)</h3>
+      <p class="small muted">Saved to this phone's Downloads when taken; nothing is uploaded. The list empties when you close the page.</p>
+      <div id="captureList" class="list"></div>
     </div>
   </section>
 
   <div id="bar" hidden>
     <button id="btnPanel" class="ghost">Tools</button>
+    <button id="btnPhoto" class="ghost" title="Take a photo of this view (saved on this device)">📷 Photo</button>
+    <button id="btnRec" class="ghost" title="Record a video of this view (saved on this device)">● Video</button>
     <button id="btnExit" class="ghost">Exit</button>
   </div>
   <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>

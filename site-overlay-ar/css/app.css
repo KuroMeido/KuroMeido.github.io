@@ -49,3 +49,5 @@ body.desktop #crosshair { display:none; }
 #bar button { background:var(--card); padding:6px 10px; font-size:13px; }
 table.ev { border-collapse:collapse; width:100%; } table.ev td { border-bottom:1px solid var(--line); padding:4px 2px; vertical-align:top; } table.ev td:first-child { color:var(--mut); width:55%; }
 .tag { font-size:11px; border:1px solid var(--line); border-radius:6px; padding:0 5px; color:var(--mut); }
+#btnRec.rec { border-color:#ef4444; color:#fecaca; background:rgba(127,29,29,.85); }
+h3.small { margin:12px 0 2px; }
