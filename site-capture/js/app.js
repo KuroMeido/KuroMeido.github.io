@@ -9,6 +9,7 @@ import { PlanView } from './planview.js';
 import { makeSummary, obsTitle, whereText, fixFirst, countBySeverity, DRAFT_MARK } from './draft.js';
 import { loadVisit, logEvent, makeReport, exportVisitZip, shareOrDownload } from './export.js';
 import { exportPackage, readPackage, findCopy, importPackage } from './transfer.js';
+import * as onedrive from './onedrive.js';
 
 const root = document.getElementById('app');
 let leaving = [];
@@ -140,6 +141,7 @@ function packageInput() {
       if (copy) {
         replaceId = confirm(`"${copy.name || 'This visit'}" is already on this device.\n\nOK: replace it with the package (photos and notes on this device for that visit are removed).\nCancel: keep both.`) ? copy.id : null;
       }
+      if (replaceId) await onedrive.forgetVisit(replaceId, false);
       const b2 = busy('Opening the visit…');
       const v = await importPackage(pkg, { replaceId, onProgress: b2.set });
       b2.done();
@@ -152,6 +154,57 @@ function packageInput() {
     }
   });
   return el;
+}
+
+// ---------- OneDrive sync ----------
+
+async function runSync() {
+  if (!(await onedrive.isConfigured())) { location.hash = '#/settings'; toast('Set up OneDrive in Settings first.'); return; }
+  const b = busy('Connecting to OneDrive…');
+  try {
+    const r = await onedrive.syncAll({
+      onProgress: b.set,
+      onConflict: async (name) => {
+        b.done();
+        let pick = 'skip';
+        if (confirm(`"${name}" was changed on this device and in OneDrive since the last sync.\n\nOK: keep this device's version (it replaces the OneDrive copy).\nCancel: see other choices.`)) pick = 'local';
+        else if (confirm(`Use the OneDrive version of "${name}" instead? It replaces this device's copy.\n\nCancel: skip this visit for now.`)) pick = 'remote';
+        busy('Syncing…');
+        return pick;
+      },
+      onRemoteGone: async (name) => {
+        b.done();
+        const del = confirm(`"${name}" was removed from OneDrive, probably on another device.\n\nOK: remove it from this device too.\nCancel: keep it here and upload it to OneDrive again.`);
+        busy('Syncing…');
+        return del ? 'delete' : 'upload';
+      }
+    });
+    b.done();
+    if (r.redirecting) return;
+    const parts = [];
+    if (r.uploaded) parts.push(`${r.uploaded} sent`);
+    if (r.downloaded) parts.push(`${r.downloaded} received`);
+    if (r.removed) parts.push(`${r.removed} removed from OneDrive`);
+    if (r.removedHere) parts.push(`${r.removedHere} removed from this device`);
+    if (r.skipped) parts.push(`${r.skipped} skipped`);
+    toast(parts.length ? `OneDrive sync done: ${parts.join(', ')}.` : 'OneDrive sync done: everything was up to date.', 6000);
+    render();
+  } catch (e) {
+    b.done();
+    console.error(e);
+    alert(e.message || String(e));
+  }
+}
+
+async function syncCard() {
+  if (!(await onedrive.isConfigured())) return null;
+  const who = await onedrive.signedInAs();
+  const last = await db.getSetting('odLastSync', 0);
+  return h('section', { class: 'card sync-card' },
+    h('div', { class: 'row-between' },
+      h('div', null, h('strong', null, 'OneDrive'),
+        h('div', { class: 'muted small' }, who ? `${who}${last ? ' · last sync ' + localStamp(last) : ''}` : 'Not signed in')),
+      h('button', { class: 'btn small', onclick: runSync }, who ? 'Sync now' : 'Sign in and sync')));
 }
 
 // ---------- Home: visits ----------
@@ -172,7 +225,7 @@ async function screenHome() {
   if (!visits.length) list.appendChild(h('div', { class: 'empty' }, h('p', null, 'No visits yet.'), h('p', { class: 'muted' }, 'Start a visit, upload the plan sheets you will walk, then take photos and pin them. Or set the visit up on the PC and open its package here.')));
   mount(
     topbar('Site Capture', null, h('a', { class: 'iconbtn', href: '#/settings', 'aria-label': 'Settings' }, '⚙')),
-    h('main', { class: 'page' }, httpsBanner(), list,
+    h('main', { class: 'page' }, httpsBanner(), await syncCard(), list,
       packageInput(),
       h('label', { class: 'upload small', for: 'pkgfile' }, h('strong', null, 'Open visit package'),
         h('span', { class: 'muted small' }, 'A .sitecapture.zip made on another device, for example a visit set up on the PC.'))),
@@ -984,9 +1037,10 @@ async function screenSettings() {
         field('Voice language for notes', langSel('noteLang', st.noteLang)),
         field('Voice language for grid references', langSel('gridLang', st.gridLang)),
         h('label', { class: 'row' }, autoGps, h('span', null, 'Read GPS for each new photo (needs HTTPS)'))),
+      await oneDriveSettings(),
       h('section', { class: 'section' },
         h('h2', null, 'Data on this phone'), storage,
-        h('p', { class: 'muted small' }, 'Visits, plans and photos stay in this browser until you export them. Clearing the browser data removes them.'),
+        h('p', { class: 'muted small' }, 'Visits, plans and photos stay in this browser until you export or sync them. Clearing the browser data removes them.'),
         h('button', {
           class: 'btn danger', onclick: async () => {
             if (!confirm('Delete all visits, plans and photos from this phone? This cannot be undone.')) return;
@@ -997,9 +1051,62 @@ async function screenSettings() {
   );
 }
 
+async function oneDriveSettings() {
+  const cfg = await onedrive.config();
+  const clientId = h('input', { type: 'text', value: cfg.clientId, placeholder: '00000000-0000-0000-0000-000000000000', autocomplete: 'off', spellcheck: 'false' });
+  const tenant = h('input', { type: 'text', value: cfg.tenant === 'organizations' ? '' : cfg.tenant, placeholder: 'Directory (tenant) ID, or leave empty', autocomplete: 'off', spellcheck: 'false' });
+  const mode = h('select', null,
+    h('option', { value: 'appfolder' }, 'App folder: OneDrive > Apps (least access)'),
+    h('option', { value: 'myfiles' }, 'Folder "Site Capture" in My files'));
+  mode.value = cfg.mode;
+  const saveCfg = async () => {
+    const id = clientId.value.trim();
+    if (id && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) { toast('The client ID looks wrong: it should be a GUID like 1a2b3c4d-....'); return; }
+    await db.setSetting('odClientId', id);
+    await db.setSetting('odTenant', tenant.value.trim());
+    await db.setSetting('odMode', mode.value);
+    onedrive.reset();
+    render();
+  };
+  clientId.addEventListener('change', saveCfg);
+  tenant.addEventListener('change', saveCfg);
+  mode.addEventListener('change', async () => {
+    if (await onedrive.signedInAs()) await onedrive.signOut();
+    await saveCfg();
+    toast('Folder changed. Sign in again to sync with it.');
+  });
+  const redirect = h('input', { type: 'text', value: onedrive.redirectUri(), readonly: true });
+  redirect.addEventListener('focus', () => redirect.select());
+  const who = cfg.clientId ? await onedrive.signedInAs() : null;
+  const hidden = await onedrive.hiddenCount();
+  const last = await db.getSetting('odLastSync', 0);
+  return h('section', { class: 'section' },
+    h('h2', null, 'Sync with OneDrive'),
+    h('p', { class: 'muted small' }, 'Keep visits, plans and photos in your own work OneDrive, so the PC and the phone see the same visits. It needs an app registration from your company. Nothing is sent until you sign in and tap Sync.'),
+    field('Application (client) ID', clientId),
+    field('Directory (tenant) ID', tenant, 'Leave empty to sign in with any work account.'),
+    field('Where to keep the data', mode),
+    field('Redirect URI for the app registration', redirect, 'Register this exact address as a Single-page application redirect URI.'),
+    cfg.clientId ? h('div', { class: 'row-between' },
+      h('span', { class: 'muted small' }, who ? `Signed in as ${who}${last ? ' · last sync ' + localStamp(last) : ''}` : 'Not signed in'),
+      who
+        ? h('span', null,
+          h('button', { class: 'btn small', onclick: runSync }, 'Sync now'), ' ',
+          h('button', { class: 'btn ghost small', onclick: async () => { await onedrive.signOut(); toast('Signed out of OneDrive on this device.'); render(); } }, 'Sign out'))
+        : h('button', { class: 'btn small', onclick: async () => { try { await onedrive.signIn(); } catch (e) { alert(e.message || String(e)); } } }, 'Sign in')) : null,
+    hidden ? h('button', { class: 'btn ghost small', onclick: async () => { await onedrive.showHiddenAgain(); toast('Hidden OneDrive visits will come back on the next sync.'); render(); } }, `Bring back ${hidden} visit${hidden === 1 ? '' : 's'} hidden from OneDrive`) : null);
+}
+
 // ---------- start ----------
 
 if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register('sw.js').catch(() => { /* offline cache is optional */ });
 }
-render();
+// Finish a Microsoft sign-in first, so its ?code=... answer never reaches the router.
+(async () => {
+  if (onedrive.isAuthResponse()) {
+    try { await onedrive.init(); } catch (e) { console.error(e); toast('OneDrive sign-in did not finish: ' + (e.message || e), 6000); }
+    if (onedrive.isAuthResponse()) history.replaceState(null, '', location.pathname + location.hash);
+  }
+  render();
+})();

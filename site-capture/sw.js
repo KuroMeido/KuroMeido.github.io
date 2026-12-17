@@ -1,9 +1,9 @@
 // Offline copy of the app files, so the app still opens on site with weak signal.
 // Network first (always the newest version when online), cache as fallback.
-const CACHE = 'site-capture-v2';
+const CACHE = 'site-capture-v3';
 const FILES = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/db.js', 'js/util.js', 'js/grid.js', 'js/geo.js',
-  'js/speech.js', 'js/plans.js', 'js/planview.js', 'js/draft.js', 'js/docx.js', 'js/report.js', 'js/export.js', 'js/transfer.js',
-  'lib/jszip.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+  'js/speech.js', 'js/plans.js', 'js/planview.js', 'js/draft.js', 'js/docx.js', 'js/report.js', 'js/export.js', 'js/transfer.js', 'js/onedrive.js',
+  'lib/jszip.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/msal-browser.min.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
