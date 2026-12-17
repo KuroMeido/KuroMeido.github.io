@@ -224,6 +224,17 @@ details.recipe[open] summary::after{content:"–"}
 .rc-steps li{position:relative;padding:0 0 10px 36px;font-size:13.5px}
 .rc-steps li::before{counter-increment:st;content:counter(st,decimal-leading-zero);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--terra);color:#fff;font-size:10.5px;font-weight:600;display:grid;place-items:center}
 .rc-tip{background:var(--olive-soft);color:var(--olive-d);border-radius:6px;padding:8px 10px;font-size:13px}
+.prow2{padding:11px 12px;border-bottom:1px solid var(--line)}
+.prow2:last-child{border-bottom:0}
+.prow2 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.prow2 label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:5px 6px;background:#fff}
+.prow2 label.win{border-color:var(--olive);background:var(--olive-soft)}
+.prow2 input{border:0;background:transparent;width:100%;text-align:right;font-variant-numeric:tabular-nums;padding:2px}
+.prow2 input:focus{outline:none}
+.badge.bhx{background:#e3ecee;color:#3c6a74}
+.win-t{color:var(--olive);margin-top:4px;font-weight:600}
+.cmp-store{font-size:11px;margin-top:2px}
+.cmp-store b{color:var(--olive)}
 </style>
 </head>
 <body>
@@ -275,7 +286,7 @@ const SEED = {
    "Ăn kèm": "Cơm + dưa leo",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Hành tây, Cà rốt Đà Lạt, Bí đỏ, Viên cà ri Nhật, Sữa tiệt trùng Vinamilk nguyên chất, Dưa leo Đà Lạt We Are Fresh",
-   "Chi phí/bữa (ước tính)": 43500,
+   "Chi phí/bữa (ước tính)": 41500,
    "Calo (kcal)": 800,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -289,7 +300,7 @@ const SEED = {
    "Ăn kèm": "Cải thìa luộc",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Nấm kim châm VN, Cà rốt Đà Lạt, Hành tây, Cải thìa",
-   "Chi phí/bữa (ước tính)": 30500,
+   "Chi phí/bữa (ước tính)": 27000,
    "Calo (kcal)": 730,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -303,7 +314,7 @@ const SEED = {
    "Ăn kèm": "Nui + bông cải + trứng cuộn rau củ",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Nấm kim châm VN, Sữa tiệt trùng Vinamilk nguyên chất, Phô mai lát Chesdale Cheddar, Nui, Bông cải xanh đông lạnh MM, Trứng gà Happy Egg số 2, Cà rốt Đà Lạt",
-   "Chi phí/bữa (ước tính)": 51000,
+   "Chi phí/bữa (ước tính)": 49500,
    "Calo (kcal)": 800,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -317,7 +328,7 @@ const SEED = {
    "Ăn kèm": "Cơm",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Thịt bò xay, Bông cải xanh đông lạnh MM, Cà rốt Đà Lạt, Hành tây, Dầu hào Kum Chun Lee Kum Kee",
-   "Chi phí/bữa (ước tính)": 37500,
+   "Chi phí/bữa (ước tính)": 43000,
    "Calo (kcal)": 690,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -331,7 +342,7 @@ const SEED = {
    "Ăn kèm": "Cơm + cà rốt luộc",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Bột áo gà viên kiểu KFC, Trứng gà Happy Egg số 2, Sữa tiệt trùng Vinamilk nguyên chất, Mật ong, Cà rốt Đà Lạt",
-   "Chi phí/bữa (ước tính)": 27500,
+   "Chi phí/bữa (ước tính)": 26000,
    "Calo (kcal)": 850,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -345,7 +356,7 @@ const SEED = {
    "Ăn kèm": "Cơm + dưa leo",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Thịt bò xay, Hành tây, Cà rốt Đà Lạt, Viên cà ri Nhật, Sữa tiệt trùng Vinamilk nguyên chất, Dưa leo Đà Lạt We Are Fresh",
-   "Chi phí/bữa (ước tính)": 47500,
+   "Chi phí/bữa (ước tính)": 51500,
    "Calo (kcal)": 850,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -359,7 +370,7 @@ const SEED = {
    "Ăn kèm": "Bông cải luộc",
    "Bảo quản": "Cấp đông",
    "Nguyên liệu chính": "Thịt bò xay, Cà chua, Hành tây, Cà rốt Đà Lạt, Nui, Phô mai lát Chesdale Cheddar, Bông cải xanh đông lạnh MM",
-   "Chi phí/bữa (ước tính)": 50000,
+   "Chi phí/bữa (ước tính)": 56000,
    "Calo (kcal)": 740,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -373,7 +384,7 @@ const SEED = {
    "Ăn kèm": "Kiểu katsu curry Nhật",
    "Bảo quản": "Cấp đông",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Bột áo gà viên kiểu KFC, Trứng gà Happy Egg số 2, Sữa tiệt trùng Vinamilk nguyên chất, Viên cà ri Nhật, Hành tây, Cà rốt Đà Lạt",
-   "Chi phí/bữa (ước tính)": 38000,
+   "Chi phí/bữa (ước tính)": 36000,
    "Calo (kcal)": 970,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -387,7 +398,7 @@ const SEED = {
    "Ăn kèm": "Cơm + bông cải luộc",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm hương tươi, Dầu hào Kum Chun Lee Kum Kee, Bông cải xanh đông lạnh MM",
-   "Chi phí/bữa (ước tính)": 34000,
+   "Chi phí/bữa (ước tính)": 33000,
    "Calo (kcal)": 590,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -401,7 +412,7 @@ const SEED = {
    "Ăn kèm": "Cơm + dưa leo",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Sữa tiệt trùng Vinamilk nguyên chất, Phô mai lát Chesdale Cheddar, Nấm kim châm VN, Cà rốt Đà Lạt, Dưa leo Đà Lạt We Are Fresh",
-   "Chi phí/bữa (ước tính)": 40500,
+   "Chi phí/bữa (ước tính)": 38000,
    "Calo (kcal)": 820,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -415,7 +426,7 @@ const SEED = {
    "Ăn kèm": "Cải thìa luộc",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nui, Nấm đùi gà tươi VN, Nấm kim châm VN, Cà rốt Đà Lạt, Hành tây, Dầu hào Kum Chun Lee Kum Kee, Cải thìa",
-   "Chi phí/bữa (ước tính)": 43000,
+   "Chi phí/bữa (ước tính)": 39500,
    "Calo (kcal)": 610,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -429,7 +440,7 @@ const SEED = {
    "Ăn kèm": "Cơm + dưa leo",
    "Bảo quản": "Cấp đông",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Bí đỏ, Hành tây, Cà rốt Đà Lạt, Viên cà ri Nhật, Sữa tiệt trùng Vinamilk nguyên chất, Dưa leo Đà Lạt We Are Fresh",
-   "Chi phí/bữa (ước tính)": 37500,
+   "Chi phí/bữa (ước tính)": 35000,
    "Calo (kcal)": 800,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -443,7 +454,7 @@ const SEED = {
    "Ăn kèm": "Cơm + cải thìa luộc",
    "Bảo quản": "Cấp đông",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Cà chua, Nấm hương tươi, Nấm đùi gà tươi VN, Cải thìa",
-   "Chi phí/bữa (ước tính)": 55500,
+   "Chi phí/bữa (ước tính)": 53000,
    "Calo (kcal)": 650,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -457,7 +468,7 @@ const SEED = {
    "Ăn kèm": "Cơm + cải thìa luộc",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Thịt heo xay, Cà chua, Hành tây, Cải thìa",
-   "Chi phí/bữa (ước tính)": 29500,
+   "Chi phí/bữa (ước tính)": 29000,
    "Calo (kcal)": 650,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -471,7 +482,7 @@ const SEED = {
    "Ăn kèm": "Cơm + bông cải luộc",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Cá hồi phi lê, Hành tây, Bông cải xanh đông lạnh MM",
-   "Chi phí/bữa (ước tính)": 66500,
+   "Chi phí/bữa (ước tính)": 61500,
    "Calo (kcal)": 640,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -485,7 +496,7 @@ const SEED = {
    "Ăn kèm": "Cải thìa + cà rốt xào",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Thịt bò xay, Trứng gà Happy Egg số 2, Nấm kim châm VN, Cà rốt Đà Lạt, Cải thìa, Bông cải xanh đông lạnh MM",
-   "Chi phí/bữa (ước tính)": 41500,
+   "Chi phí/bữa (ước tính)": 44000,
    "Calo (kcal)": 730,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -499,7 +510,7 @@ const SEED = {
    "Ăn kèm": "Cơm + cải thìa luộc",
    "Bảo quản": "Cấp đông",
    "Nguyên liệu chính": "Thịt heo xay, Nấm đùi gà tươi VN, Hành tây, Dầu hào Kum Chun Lee Kum Kee, Cải thìa",
-   "Chi phí/bữa (ước tính)": 38000,
+   "Chi phí/bữa (ước tính)": 36500,
    "Calo (kcal)": 660,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -513,7 +524,7 @@ const SEED = {
    "Ăn kèm": "Cơm + dưa leo",
    "Bảo quản": "Cấp đông",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm kim châm VN, Cà rốt Đà Lạt, Hành tây, Viên cà ri Nhật, Sữa tiệt trùng Vinamilk nguyên chất, Dưa leo Đà Lạt We Are Fresh",
-   "Chi phí/bữa (ước tính)": 39000,
+   "Chi phí/bữa (ước tính)": 37000,
    "Calo (kcal)": 770,
    "Trạng thái": "Bỏ qua",
    "Ghi chú": "Nghỉ lễ Giáng sinh – không nấu"
@@ -527,7 +538,7 @@ const SEED = {
    "Ăn kèm": "Cơm + cà rốt luộc",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Nấm kim châm VN, Hành tây, Sữa tiệt trùng Vinamilk nguyên chất, Cà rốt Đà Lạt",
-   "Chi phí/bữa (ước tính)": 43000,
+   "Chi phí/bữa (ước tính)": 41000,
    "Calo (kcal)": 710,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -541,7 +552,7 @@ const SEED = {
    "Ăn kèm": "Cơm + cải thìa luộc",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Sữa tiệt trùng Vinamilk nguyên chất, Nấm rơm tươi, Cải thìa",
-   "Chi phí/bữa (ước tính)": 36000,
+   "Chi phí/bữa (ước tính)": 32500,
    "Calo (kcal)": 710,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -555,7 +566,7 @@ const SEED = {
    "Ăn kèm": "Dưa leo",
    "Bảo quản": "Ngăn mát",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Trứng gà Happy Egg số 2, Viên cà ri Nhật, Hành tây, Cà rốt Đà Lạt, Dưa leo Đà Lạt We Are Fresh",
-   "Chi phí/bữa (ước tính)": 30000,
+   "Chi phí/bữa (ước tính)": 28000,
    "Calo (kcal)": 780,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -569,7 +580,7 @@ const SEED = {
    "Ăn kèm": "Cơm + cải thìa luộc",
    "Bảo quản": "Cấp đông",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm rơm tươi, Dầu hào Kum Chun Lee Kum Kee, Cải thìa",
-   "Chi phí/bữa (ước tính)": 30000,
+   "Chi phí/bữa (ước tính)": 27000,
    "Calo (kcal)": 570,
    "Trạng thái": "Chưa nấu",
    "Ghi chú": ""
@@ -583,7 +594,7 @@ const SEED = {
    "Ăn kèm": "Phô mai rắc mặt",
    "Bảo quản": "Cấp đông",
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Cà rốt Đà Lạt, Hành tây, Viên cà ri Nhật, Phô mai lát Chesdale Cheddar",
-   "Chi phí/bữa (ước tính)": 52000,
+   "Chi phí/bữa (ước tính)": 51000,
    "Calo (kcal)": 850,
    "Trạng thái": "Bỏ qua",
    "Ghi chú": "Nghỉ Tết Dương lịch – không nấu"
@@ -596,7 +607,7 @@ const SEED = {
    "Mã giá": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
    "Số lượng (đơn vị mua)": 0.5,
-   "Thành tiền dự tính": 55000,
+   "Thành tiền dự tính": 48950,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "1 khay 500g: dùng ~240g, còn ~260g cấp đông sống cho tuần 1"
@@ -607,7 +618,7 @@ const SEED = {
    "Mã giá": "P03",
    "Mặt hàng": "Trứng gà Happy Egg số 2",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 28000,
+   "Thành tiền dự tính": 27500,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "Dùng tiếp tuần 1"
@@ -640,7 +651,7 @@ const SEED = {
    "Mã giá": "P16",
    "Mặt hàng": "Cải thìa",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 20000,
+   "Thành tiền dự tính": 8200,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -651,7 +662,7 @@ const SEED = {
    "Mã giá": "P17",
    "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 18000,
+   "Thành tiền dự tính": 15000,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -695,7 +706,7 @@ const SEED = {
    "Mã giá": "P04",
    "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 35800,
+   "Thành tiền dự tính": 32000,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "Dùng tới tuần 2"
@@ -772,7 +783,7 @@ const SEED = {
    "Mã giá": "P25",
    "Mặt hàng": "Thịt bò xay",
    "Số lượng (đơn vị mua)": 0.3,
-   "Thành tiền dự tính": 75000,
+   "Thành tiền dự tính": 92850,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "~300g, 3 món ~90g/phần"
@@ -816,7 +827,7 @@ const SEED = {
    "Mã giá": "P18",
    "Mặt hàng": "Cà chua",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 18000,
+   "Thành tiền dự tính": 19500,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "Cho món bò sốt cà chua"
@@ -827,7 +838,7 @@ const SEED = {
    "Mã giá": "P17",
    "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 18000,
+   "Thành tiền dự tính": 15000,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -849,7 +860,7 @@ const SEED = {
    "Mã giá": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
    "Số lượng (đơn vị mua)": 0.5,
-   "Thành tiền dự tính": 55000,
+   "Thành tiền dự tính": 48950,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "1 khay 500g → dư ~220g cấp đông cho tuần 4"
@@ -904,7 +915,7 @@ const SEED = {
    "Mã giá": "P18",
    "Mặt hàng": "Cà chua",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 18000,
+   "Thành tiền dự tính": 19500,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -915,7 +926,7 @@ const SEED = {
    "Mã giá": "P16",
    "Mặt hàng": "Cải thìa",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 20000,
+   "Thành tiền dự tính": 8200,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -926,7 +937,7 @@ const SEED = {
    "Mã giá": "P17",
    "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 18000,
+   "Thành tiền dự tính": 15000,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -948,7 +959,7 @@ const SEED = {
    "Mã giá": "P28",
    "Mặt hàng": "Thịt heo xay (nạc vai)",
    "Số lượng (đơn vị mua)": 0.3,
-   "Thành tiền dự tính": 45000,
+   "Thành tiền dự tính": 48990,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "1 khay ~300g: dùng ~180g, dư ~120g cấp đông"
@@ -959,7 +970,7 @@ const SEED = {
    "Mã giá": "P29",
    "Mặt hàng": "Cá hồi phi lê",
    "Số lượng (đơn vị mua)": 0.15,
-   "Thành tiền dự tính": 82500,
+   "Thành tiền dự tính": 75000,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "1 miếng ~150g (ăn trong 2 ngày)"
@@ -970,7 +981,7 @@ const SEED = {
    "Mã giá": "P25",
    "Mặt hàng": "Thịt bò xay",
    "Số lượng (đơn vị mua)": 0.25,
-   "Thành tiền dự tính": 62500,
+   "Thành tiền dự tính": 77375,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "Khay nhỏ ~250g: dùng ~80g, dư cấp đông"
@@ -981,7 +992,7 @@ const SEED = {
    "Mã giá": "P03",
    "Mặt hàng": "Trứng gà Happy Egg số 2",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 28000,
+   "Thành tiền dự tính": 27500,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -1014,7 +1025,7 @@ const SEED = {
    "Mã giá": "P16",
    "Mặt hàng": "Cải thìa",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 20000,
+   "Thành tiền dự tính": 8200,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -1025,7 +1036,7 @@ const SEED = {
    "Mã giá": "P18",
    "Mặt hàng": "Cà chua",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 18000,
+   "Thành tiền dự tính": 19500,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -1047,7 +1058,7 @@ const SEED = {
    "Mã giá": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
    "Số lượng (đơn vị mua)": 0.5,
-   "Thành tiền dự tính": 55000,
+   "Thành tiền dự tính": 48950,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": "1 khay 500g + ~220g đông lạnh → dư ~350g, dùng tháng sau"
@@ -1058,7 +1069,7 @@ const SEED = {
    "Mã giá": "P04",
    "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 35800,
+   "Thành tiền dự tính": 32000,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -1102,7 +1113,7 @@ const SEED = {
    "Mã giá": "P16",
    "Mặt hàng": "Cải thìa",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 20000,
+   "Thành tiền dự tính": 8200,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -1113,7 +1124,7 @@ const SEED = {
    "Mã giá": "P17",
    "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
    "Số lượng (đơn vị mua)": 1,
-   "Thành tiền dự tính": 18000,
+   "Thành tiền dự tính": 15000,
    "Đã mua": false,
    "Giá thực tế": "",
    "Ghi chú": ""
@@ -1135,9 +1146,10 @@ const SEED = {
    "ID": "P01",
    "Mặt hàng": "Ức gà phi lê tươi",
    "Quy cách": "1 kg",
-   "Giá (VND)": 110000,
-   "Nguồn": "Ước tính",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 97900,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Ức gà phi lê có da túi 500g 48.960đ",
+   "Cập nhật": "2026-12-17"
   },
   {
    "ID": "P02",
@@ -1145,23 +1157,26 @@ const SEED = {
    "Quy cách": "1 con",
    "Giá (VND)": 99000,
    "Nguồn": "MM An Phú (online)",
+   "Ghi chú": "MM Mega Market An Phú",
    "Cập nhật": "2026-11-30"
   },
   {
    "ID": "P03",
    "Mặt hàng": "Trứng gà Happy Egg số 2",
    "Quy cách": "hộp 10 quả",
-   "Giá (VND)": 28000,
-   "Nguồn": "MM An Phú (online)",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 27500,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Trứng gà Happy Egg hộp 10 quả",
+   "Cập nhật": "2026-12-17"
   },
   {
    "ID": "P04",
    "Mặt hàng": "Sữa tiệt trùng Vinamilk nguyên chất",
    "Quy cách": "lốc 4 x 180ml",
-   "Giá (VND)": 35800,
-   "Nguồn": "MM An Phú (online)",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 32000,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Lốc 4 sữa tươi ít đường Nuvi 180ml (khác hãng)",
+   "Cập nhật": "2026-12-17"
   },
   {
    "ID": "P05",
@@ -1169,6 +1184,7 @@ const SEED = {
    "Quy cách": "gói 250g (~12 lát)",
    "Giá (VND)": 85500,
    "Nguồn": "MM An Phú (online)",
+   "Ghi chú": "MM Mega Market An Phú",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1177,6 +1193,7 @@ const SEED = {
    "Quy cách": "lốc 4 hộp",
    "Giá (VND)": 24000,
    "Nguồn": "MM An Phú (online)",
+   "Ghi chú": "MM Mega Market An Phú",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1185,6 +1202,7 @@ const SEED = {
    "Quy cách": "gói 200g",
    "Giá (VND)": 29200,
    "Nguồn": "MM An Phú (online)",
+   "Ghi chú": "MM Mega Market An Phú",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1193,6 +1211,7 @@ const SEED = {
    "Quy cách": "gói 150g",
    "Giá (VND)": 13000,
    "Nguồn": "MM An Phú (online)",
+   "Ghi chú": "MM Mega Market An Phú",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1201,6 +1220,7 @@ const SEED = {
    "Quy cách": "gói 200g",
    "Giá (VND)": 25000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1209,6 +1229,7 @@ const SEED = {
    "Quy cách": "gói 150g",
    "Giá (VND)": 27000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1217,6 +1238,7 @@ const SEED = {
    "Quy cách": "1 kg",
    "Giá (VND)": 20000,
    "Nguồn": "MM An Phú (online)",
+   "Ghi chú": "MM Mega Market An Phú",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1225,6 +1247,7 @@ const SEED = {
    "Quy cách": "1 kg",
    "Giá (VND)": 30000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1233,6 +1256,7 @@ const SEED = {
    "Quy cách": "1 kg",
    "Giá (VND)": 25000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1241,31 +1265,35 @@ const SEED = {
    "Quy cách": "gói 1 kg",
    "Giá (VND)": 69000,
    "Nguồn": "MM An Phú (online)",
+   "Ghi chú": "MM Mega Market An Phú",
    "Cập nhật": "2026-11-30"
   },
   {
    "ID": "P16",
    "Mặt hàng": "Cải thìa",
    "Quy cách": "500 g",
-   "Giá (VND)": 20000,
-   "Nguồn": "Ước tính",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 8200,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Cải thìa 4.900đ/300g",
+   "Cập nhật": "2026-12-17"
   },
   {
    "ID": "P17",
    "Mặt hàng": "Dưa leo Đà Lạt We Are Fresh",
    "Quy cách": "gói 500g",
-   "Giá (VND)": 18000,
-   "Nguồn": "MM An Phú (online)",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 15000,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Dưa leo giống Nhật 500g (giá tham khảo)",
+   "Cập nhật": "2026-12-17"
   },
   {
    "ID": "P18",
    "Mặt hàng": "Cà chua",
    "Quy cách": "500 g",
-   "Giá (VND)": 18000,
-   "Nguồn": "Ước tính",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 19500,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Cà chua 300g 11.700đ",
+   "Cập nhật": "2026-12-17"
   },
   {
    "ID": "P19",
@@ -1273,6 +1301,7 @@ const SEED = {
    "Quy cách": "1 lần mua",
    "Giá (VND)": 15000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1281,6 +1310,7 @@ const SEED = {
    "Quy cách": "hộp ~220g (~10 phần)",
    "Giá (VND)": 85000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1289,6 +1319,7 @@ const SEED = {
    "Quy cách": "gói 400g",
    "Giá (VND)": 25000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1297,6 +1328,7 @@ const SEED = {
    "Quy cách": "chai 510g",
    "Giá (VND)": 32000,
    "Nguồn": "MM An Phú (online)",
+   "Ghi chú": "MM Mega Market An Phú",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1305,6 +1337,7 @@ const SEED = {
    "Quy cách": "5 kg",
    "Giá (VND)": 110000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1313,15 +1346,17 @@ const SEED = {
    "Quy cách": "chai 1 lít",
    "Giá (VND)": 55000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
    "ID": "P25",
    "Mặt hàng": "Thịt bò xay",
    "Quy cách": "1 kg",
-   "Giá (VND)": 250000,
-   "Nguồn": "Ước tính",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 309500,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Bò xay PTV 200g 61.900đ",
+   "Cập nhật": "2026-12-17"
   },
   {
    "ID": "P26",
@@ -1329,6 +1364,7 @@ const SEED = {
    "Quy cách": "1 bộ (~3 mẻ 500g gà)",
    "Giá (VND)": 120000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
@@ -1337,23 +1373,26 @@ const SEED = {
    "Quy cách": "chai ~250ml",
    "Giá (VND)": 60000,
    "Nguồn": "Ước tính",
+   "Ghi chú": "",
    "Cập nhật": "2026-11-30"
   },
   {
    "ID": "P28",
    "Mặt hàng": "Thịt heo xay (nạc vai)",
    "Quy cách": "1 kg",
-   "Giá (VND)": 150000,
-   "Nguồn": "Ước tính",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 163300,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Heo xay CP khay 300g 49.000đ",
+   "Cập nhật": "2026-12-17"
   },
   {
    "ID": "P29",
    "Mặt hàng": "Cá hồi phi lê",
    "Quy cách": "1 kg",
-   "Giá (VND)": 550000,
-   "Nguồn": "Ước tính",
-   "Cập nhật": "2026-11-30"
+   "Giá (VND)": 500000,
+   "Nguồn": "Bách Hóa Xanh online",
+   "Ghi chú": "Cá hồi Coho Na Uy 150g 75.000đ",
+   "Cập nhật": "2026-12-17"
   }
  ],
  "settings": [
@@ -4017,15 +4056,17 @@ function viewShop(){
   h += `<div class="summary">
     <div class="stat"><div class="k">Dự tính</div><div class="v">${k(est)}</div><div class="h">${items.length} món</div></div>
     <div class="stat"><div class="k">Đã chi</div><div class="v">${k(act)}</div><div class="h">theo giá thực tế</div></div>
-    <div class="stat"><div class="k">Đã mua</div><div class="v">${done}/${items.length}</div><div class="h">tại ${esc(setting('store')||'MM')}</div></div>
-  </div><div class="card list">`;
+    <div class="stat"><div class="k">Đã mua</div><div class="v">${done}/${items.length}</div><div class="h">MM + Bách Hóa Xanh</div></div>
+  </div>
+  <div class="card list">`;
   items.forEach(s => {
     const p = pm[s['Mã giá']] || {}; const b = s['Đã mua']===true || s['Đã mua']==='TRUE';
     const q = Number(s['Số lượng (đơn vị mua)']);
     h += `<div class="row ${b?'bought':''}">
       <input type="checkbox" class="chk" data-buy="${esc(s.ID)}" ${b?'checked':''} aria-label="Đã mua">
       <div><div class="name">${esc(s['Mặt hàng'])}</div>
-        <div class="meta">${q} × ${esc(p['Quy cách']||'')}${s['Ghi chú']?' · '+esc(s['Ghi chú']):''}</div></div>
+        <div class="meta">${q} × ${esc(p['Quy cách']||'')}${s['Ghi chú']?' · '+esc(s['Ghi chú']):''}</div>
+        ${(() => { const src = String(p['Nguồn']||''); return `<div class="cmp-store">Mua ở: <b>${src.startsWith('Bách') ? 'Bách Hóa Xanh' : src.startsWith('MM') ? 'MM Mega Market' : 'chỗ nào cũng được (giá ước tính)'}</b></div>`; })()}</div>
       <div class="money">${fmt(s['Thành tiền dự tính'])}
         <div><input inputmode="numeric" placeholder="giá thực tế" data-act="${esc(s.ID)}" value="${s['Giá thực tế']===''||s['Giá thực tế']==null?'':esc(s['Giá thực tế'])}"></div></div>
     </div>`;
@@ -4039,11 +4080,12 @@ function viewShop(){
 }
 
 function viewPrices(){
-  let h = `<div class="small" style="margin:0 2px 10px">Giá <span class="badge">MM</span> lấy từ MM Mega Market online (An Phú, 30/11/2026); <span class="badge est">Ước tính</span> cần kiểm tra lại tại siêu thị. Sửa giá ở đây → danh sách đi chợ tự cập nhật.</div><div class="card list">`;
+  let h = `<div class="small" style="margin:0 2px 10px">Mỗi món giữ 1 giá: Claude đã so MM Mega Market và Bách Hóa Xanh online, lấy giá rẻ hơn (hoặc giá thật khi bên kia chỉ là ước tính). <span class="badge">MM</span> MM An Phú 30/11 · <span class="badge bhx">BHX</span> Bách Hóa Xanh 17/12 · <span class="badge est">Ước tính</span> chưa có giá online. Giá online thay đổi theo khu vực, khuyến mãi; sửa ở đây nếu giá thực tế khác.</div><div class="card list">`;
   S.data.prices.forEach(p => {
-    const mm = String(p['Nguồn']||'').startsWith('MM');
-    h += `<div class="prow"><div><div class="name">${esc(p['Mặt hàng'])}<span class="badge ${mm?'':'est'}">${mm?'MM':'Ước tính'}</span></div>
-      <div class="meta small">${esc(p['Quy cách'])}</div></div>
+    const src = String(p['Nguồn']||'');
+    const tag = src.startsWith('MM') ? '<span class="badge">MM</span>' : src.startsWith('Bách') ? '<span class="badge bhx">BHX</span>' : '<span class="badge est">Ước tính</span>';
+    h += `<div class="prow"><div><div class="name">${esc(p['Mặt hàng'])}${tag}</div>
+      <div class="meta small">${esc(p['Quy cách'])}${p['Ghi chú']?' · '+esc(p['Ghi chú']):''}</div></div>
       <input inputmode="numeric" data-price="${esc(p.ID)}" value="${Number(p['Giá (VND)'])||0}"></div>`;
   });
   return h + '</div>';
