@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiteOverlay AR (prototype)</title>
+<meta name="theme-color" content="#14212e">
+<link rel="stylesheet" href="css/app.css">
+<script src="lib/jszip.min.js"></script>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="overlay">
+  <!-- Start screen -->
+  <section id="start" class="card start">
+    <h1>SiteOverlay AR</h1>
+    <p class="sub">Put the BIM model on the real room, check what is built, log issues.<br>Prototype. Concept inspired by GAMMA AR (GAMMA Technologies); own code, not affiliated.</p>
+    <label class="field">Session name <input id="sessionName" placeholder="e.g. Level 7 ceiling check (demo)"></label>
+    <div class="row">
+      <button id="btnSample" class="ghost">Use sample model</button>
+      <label class="ghost button">Open .glb / .gltf<input id="fileModel" type="file" accept=".glb,.gltf,model/gltf-binary" hidden></label>
+    </div>
+    <p id="modelInfo" class="muted">No model loaded.</p>
+    <div class="row">
+      <button id="btnAR" class="primary" disabled>Start AR</button>
+      <button id="btnDesktop" disabled>Desktop preview</button>
+    </div>
+    <p id="arSupport" class="muted small"></p>
+  </section>
+
+  <!-- Live readout -->
+  <div id="hud" hidden>
+    <div id="readout">Aim at a surface</div>
+    <div id="crosshair"></div>
+    <div id="toast" hidden></div>
+  </div>
+
+  <!-- Tool panel -->
+  <section id="panel" class="card panel" hidden>
+    <nav id="tabs">
+      <button data-tab="align" class="on">Align</button>
+      <button data-tab="view">View</button>
+      <button data-tab="check">Check</button>
+      <button data-tab="issues">Issues <span id="issueCount">0</span></button>
+      <button data-tab="evidence">Evidence</button>
+      <button id="btnCollapse" title="Hide panel">▾</button>
+    </nav>
+
+    <div data-pane="align">
+      <p class="small">Aim the cross at the real point that matches <b>REF A</b> on the model (green marker) and tap <b>Set A</b>. Then the same for <b>REF B</b>.</p>
+      <div class="row">
+        <button id="btnSetA">Set A</button>
+        <button id="btnSetB">Set B</button>
+        <button id="btnQuick" class="ghost" title="Put REF A at the cross, facing you">Quick place</button>
+      </div>
+      <p id="alignInfo" class="small muted">Not aligned yet.</p>
+      <div class="nudge">
+        <span class="small">Fine tune</span>
+        <select id="nudgeStep"><option value="0.01">1 cm</option><option value="0.05" selected>5 cm</option><option value="0.2">20 cm</option></select>
+        <button data-nudge="x-">X−</button><button data-nudge="x+">X+</button>
+        <button data-nudge="z-">Z−</button><button data-nudge="z+">Z+</button>
+        <button data-nudge="y-">↓</button><button data-nudge="y+">↑</button>
+        <button data-nudge="r-">⟲ 0.5°</button><button data-nudge="r+">⟳ 0.5°</button>
+      </div>
+    </div>
+
+    <div data-pane="view" hidden>
+      <label class="field">Model opacity <input id="opacity" type="range" min="0.1" max="1" step="0.05" value="0.75"></label>
+      <label class="field">Hide model below <span id="cutVal">off</span><input id="cut" type="range" min="0" max="4" step="0.05" value="0"></label>
+      <div id="cats" class="chips"></div>
+      <label class="check" id="simToggleWrap" hidden><input type="checkbox" id="simToggle" checked> Show simulated site</label>
+    </div>
+
+    <div data-pane="check" hidden>
+      <p class="small">Aim at an element and tap the screen (or tap <b>Pick</b>). Aim at empty space to log an issue at the real surface.</p>
+      <div class="row"><button id="btnPick">Pick</button><button id="btnReality" class="ghost">Issue at real point</button></div>
+      <div id="elInfo" class="small muted">Nothing selected.</div>
+      <div id="checkForm" hidden>
+        <div class="row status">
+          <button data-status="OK" class="st-ok">OK</button>
+          <button data-status="Deviation" class="st-dev">Deviation</button>
+          <button data-status="Missing" class="st-miss">Missing</button>
+          <button data-status="Other" class="st-oth">Other</button>
+        </div>
+        <label class="field">Deviation (cm) <input id="devCm" type="number" step="0.1" placeholder="from live readout"></label>
+        <label class="field">Note <input id="note" placeholder="what you see"></label>
+        <button id="btnSave" class="primary" disabled>Save check</button>
+      </div>
+    </div>
+
+    <div data-pane="issues" hidden>
+      <div id="issueList" class="list"></div>
+      <div class="row">
+        <button id="btnDocx" class="primary">Word report</button>
+        <button id="btnCsv">CSV</button>
+        <button id="btnJson">JSON</button>
+      </div>
+      <p class="small muted">Photos: add them after you leave AR (the camera is busy during AR).</p>
+      <button id="btnClear" class="danger small">Clear this session</button>
+    </div>
+
+    <div data-pane="evidence" hidden>
+      <div id="evidence" class="small"></div>
+    </div>
+  </section>
+
+  <div id="bar" hidden>
+    <button id="btnPanel" class="ghost">Tools</button>
+    <button id="btnExit" class="ghost">Exit</button>
+  </div>
+  <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
