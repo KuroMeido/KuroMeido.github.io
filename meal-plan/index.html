@@ -515,8 +515,8 @@ const SEED = {
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm kim châm VN, Cà rốt Đà Lạt, Hành tây, Viên cà ri Nhật, Sữa tiệt trùng Vinamilk nguyên chất, Dưa leo Đà Lạt We Are Fresh",
    "Chi phí/bữa (ước tính)": 40500,
    "Calo (kcal)": 790,
-   "Trạng thái": "Chưa nấu",
-   "Ghi chú": ""
+   "Trạng thái": "Bỏ qua",
+   "Ghi chú": "Nghỉ lễ Giáng sinh – không nấu"
   },
   {
    "ID": "W4-T2",
@@ -585,8 +585,8 @@ const SEED = {
    "Nguyên liệu chính": "Ức gà phi lê tươi, Nấm đùi gà tươi VN, Cà rốt Đà Lạt, Hành tây, Viên cà ri Nhật, Phô mai lát Chesdale Cheddar",
    "Chi phí/bữa (ước tính)": 52000,
    "Calo (kcal)": 850,
-   "Trạng thái": "Chưa nấu",
-   "Ghi chú": "Nghỉ Tết Dương lịch – có thể ăn ở nhà"
+   "Trạng thái": "Bỏ qua",
+   "Ghi chú": "Nghỉ Tết Dương lịch – không nấu"
   }
  ],
  "shopping": [
@@ -1616,9 +1616,9 @@ const SEED = {
    "Tuần": 3,
    "Ngày sơ chế": "2026-12-20",
    "Bước": 1,
-   "Việc": "Nấu nồi cơm 4 phần",
+   "Việc": "Nấu nồi cơm 3 phần",
    "Phút": 5,
-   "Món liên quan": "T2, T4, T5, T6",
+   "Món liên quan": "T2, T4, T5",
    "Xong": false
   },
   {
@@ -1686,19 +1686,9 @@ const SEED = {
    "Tuần": 3,
    "Ngày sơ chế": "2026-12-20",
    "Bước": 8,
-   "Việc": "Nấu cà ri gà rau củ nấm (cấp đông)",
-   "Phút": 25,
-   "Món liên quan": "T6",
-   "Xong": false
-  },
-  {
-   "ID": "W3-S09",
-   "Tuần": 3,
-   "Ngày sơ chế": "2026-12-20",
-   "Bước": 9,
-   "Việc": "Để nguội → chia hộp, dán nhãn. T2–T4 ngăn mát, T5–T6 ngăn đá",
+   "Việc": "Để nguội → chia hộp, dán nhãn. T2–T4 ngăn mát, T5 ngăn đá (T6 25/12 nghỉ lễ)",
    "Phút": 10,
-   "Món liên quan": "T2–T6",
+   "Món liên quan": "T2–T5",
    "Xong": false
   },
   {
@@ -1776,17 +1766,7 @@ const SEED = {
    "Tuần": 4,
    "Ngày sơ chế": "2026-12-27",
    "Bước": 8,
-   "Việc": "Cà ri gà nấm cho doria (cấp đông; sáng T6 rắc phô mai rồi quay)",
-   "Phút": 20,
-   "Món liên quan": "T6",
-   "Xong": false
-  },
-  {
-   "ID": "W4-S09",
-   "Tuần": 4,
-   "Ngày sơ chế": "2026-12-27",
-   "Bước": 9,
-   "Việc": "Để nguội → chia hộp, dán nhãn. T2–T4 ngăn mát, T5–T6 ngăn đá. T6 01/01 nghỉ lễ: có thể để dành",
+   "Việc": "Để nguội → chia hộp, dán nhãn. T2–T4 ngăn mát, T5–T6 ngăn đá. T6 01/01 nghỉ lễ",
    "Phút": 10,
    "Món liên quan": "T2–T6",
    "Xong": false
@@ -3866,8 +3846,9 @@ function photoHTML(m){
 function viewMenu(){
   const meals = S.data.menu.filter(m => weekOf(m)===S.week).sort((a,b)=>a['Ngày']<b['Ngày']?-1:1);
   const target = Number(setting('kcal_lunch'))||800, bmax = Number(setting('budget_max'))||50000;
-  const kc = meals.reduce((a,m)=>a+Number(m['Calo (kcal)']||0),0)/(meals.length||1);
-  const cost = meals.reduce((a,m)=>a+Number(m['Chi phí/bữa (ước tính)']||0),0)/(meals.length||1);
+  const act = meals.filter(m => m['Trạng thái']!=='Bỏ qua');
+  const kc = act.reduce((a,m)=>a+Number(m['Calo (kcal)']||0),0)/(act.length||1);
+  const cost = act.reduce((a,m)=>a+Number(m['Chi phí/bữa (ước tính)']||0),0)/(act.length||1);
   const eaten = meals.filter(m => m['Trạng thái']==='Đã ăn').length;
   let h = weekChips();
   const first = meals[0] ? meals[0]['Ngày'] : '', last = meals.length ? meals[meals.length-1]['Ngày'] : '';
@@ -3879,7 +3860,7 @@ function viewMenu(){
   h += `<div class="summary">
     <div class="stat"><div class="k">Calo TB</div><div class="v">${Math.round(kc)}</div><div class="h">mục tiêu ${target} kcal</div></div>
     <div class="stat"><div class="k">Chi phí TB</div><div class="v">${k(cost)}</div><div class="h">ngân sách ≤ ${k(bmax)}</div></div>
-    <div class="stat"><div class="k">Đã ăn</div><div class="v">${eaten}/${meals.length}</div><div class="h">bữa trong tuần</div></div>
+    <div class="stat"><div class="k">Đã ăn</div><div class="v">${eaten}/${act.length}</div><div class="h">bữa trong tuần</div></div>
   </div>`;
   meals.forEach(m => {
     const d = m['Ngày'] || '', st = m['Trạng thái'] || 'Chưa nấu';
